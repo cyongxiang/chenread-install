@@ -32,7 +32,18 @@ https://chenread.pages.dev/tools/sftool/index.html?chip=SF32LB57&flash=nor&zip=<
 5. 首刷建议勾选「整片擦除」，再点「开始烧录」。
 6. 烧录完成后设备自动重启进入 chenread。
 
-> 在线烧录核心为思澈官方开源工具 sftool（Apache-2.0）编译的 WebAssembly 模块，通过浏览器 WebSerial 与芯片通信，无需安装客户端。镜像文件位于 `tools/sftool/`：JS/CSS/WASM 与官方资源逐字节一致，只在 HTML 页头加了一行「返回 chenread 固件发布站」链接。
+> 在线烧录核心为思澈官方开源工具 sftool（Apache-2.0）编译的 WebAssembly 模块，通过浏览器 WebSerial 与芯片通信，无需安装客户端。镜像文件位于 `tools/sftool/`，详见该目录 `NOTICE.md`。
+
+### 相对官方烧录器的本地修复
+
+参考 BoBoOS 网页烧录站的思澈实现（`bobo.sh.creativone.cn/flash`），对官方 JS 做了四处最小补丁（见 `tools/sftool/NOTICE.md`）：
+
+- **DTR+RTS 握手**：官方连接时只切 RTS；本站先置 DTR=1 再切 RTS，适配 SF32LB57 EPD（gyd7n6）的自动下载电路。官方原版在该板上会报「无法进入调试模式：等待串口数据超时」。
+- 打开串口时 DTR/RTS 同时拉低。
+- 整片擦除超时 30 秒 → 90 秒（本包 11.5MB）。
+- 页头增加「返回 chenread 固件发布站」链接。
+
+WASM 协议模块与固件包本身未改动；若补丁后仍无法连接，再按上面的 BOOT/RESET 手动方式操作。
 
 ## 命令行烧录（可选）
 
