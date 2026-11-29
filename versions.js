@@ -9,17 +9,26 @@
   const title=document.getElementById('flash-help-title'), hint=document.getElementById('firmware-choice-hint');
   const metalioButton=document.getElementById('metalio-installer');
   let installer=document.getElementById('flash-installer');
+  const usbCard=document.querySelector('article.install-card'), sifliCard=document.getElementById('sifli-card');
+  const sifliFlash=document.getElementById('sifli-flash'), sifliPackage=document.getElementById('sifli-package-download');
   const models={
     pico:{name:'小纸 Pico',manifest:'./manifest.json',catalog:'./releases.json',feed:'./update.json',family:'ESP32-S3',prefix:'Pico-update',filename:'Pico-update.bin',tag:'v',package:'kiikoread',description:'RDP-G01-W · ESP32-S3'},
-    metalio:{name:'Metalio EINK 4 Plus',manifest:'./metalio/manifest.json',catalog:'./metalio/releases.json',feed:'./metalio-s31-update.json',family:'ESP32-S31',prefix:'Metalio-S31-update',filename:'Metalio-S31-update.bin',tag:'metalio-s31-v',package:'kiikoread-metalio47',description:'V1.5 · 34Pin · E0470A14-AF · ESP32-S31'}
+    metalio:{name:'Metalio EINK 4 Plus',manifest:'./metalio/manifest.json',catalog:'./metalio/releases.json',feed:'./metalio-s31-update.json',family:'ESP32-S31',prefix:'Metalio-S31-update',filename:'Metalio-S31-update.bin',tag:'metalio-s31-v',package:'kiikoread-metalio47',description:'V1.5 · 34Pin · E0470A14-AF · ESP32-S31'},
+    sifli57:{name:'思澈 SF32LB57',manifest:'./sifli57/manifest.json',catalog:'./sifli57/manifest.json',feed:'',family:'SF32LB57',prefix:'chenread',filename:'firmware.zip',description:'4.7 寸 · 684×1216 · 公测'}
   };
   const query=new URLSearchParams(location.search);
-  let device=query.get('device')==='metalio'?'metalio':'pico';
+  const wantedDevice=query.get('device');
+  let device=['metalio','sifli57'].includes(wantedDevice)?wantedDevice:'pico';
   let request=0, catalogReady=false, manifestReady=false, serialReady=false, selected=null;
   let releases=new Map();
   function busy(){return !!document.querySelector('ewt-install-dialog,dialog.metalio-dialog[open]');}
   function syncControls(){selector.disabled=!catalogReady||busy();radios.forEach(r=>r.disabled=busy());}
   function showInstaller(){
+    const isSifli=device==='sifli57';
+    if(sifliCard)sifliCard.hidden=!isSifli;
+    if(usbCard)usbCard.hidden=isSifli;
+    const tfCard=document.getElementById('pico-tf-card');if(tfCard)tfCard.hidden=isSifli;
+    if(isSifli){installer.hidden=metalioButton.hidden=true;help.hidden=true;return;}
     const ready=window.isSecureContext&&'serial' in navigator&&manifestReady;
     installer.hidden=!(ready&&serialReady&&device==='pico');
     metalioButton.hidden=!(ready&&device==='metalio'&&window.MetalioInstaller);
@@ -29,6 +38,8 @@
   function hideDownloads(){
     for(const id of ['bin-download','tf-package-download','usb-package-download']){const link=document.getElementById(id);link.hidden=true;link.removeAttribute('href');}
     installer.hidden=metalioButton.hidden=true;
+    if(sifliFlash)sifliFlash.removeAttribute('href');
+    if(sifliPackage){sifliPackage.hidden=true;sifliPackage.removeAttribute('href');}
   }
   function packageLink(kind,manifest,choice,model){
     const link=document.getElementById(`${kind.toLowerCase()}-package-download`);
@@ -36,10 +47,35 @@
     link.hidden=(manifest[`${kind.toLowerCase()}_package_url`]||choice[`${kind.toLowerCase()}_package_url`])!==expected;
     if(!link.hidden){link.href=expected;link.textContent=`下载 ${manifest.version.split('-').pop()} ${kind==='TF'?'TF 卡升级包':'全量包（USB）'} ZIP ↓`;}
   }
+  // 思澈：走官方 SiFli Web Flasher（WebSerial），不走 ESP32 的 esp-web-installer / MetalioInstaller。
+  async function selectSifli(current){
+    try{
+      const mf=await readJSON('./sifli57/manifest.json');if(current!==request)return;
+      if(mf.schema!==1||mf.chip!=='SF32LB57'||!mf.package)throw Error('Invalid sifli manifest');
+      version.textContent=mf.version;
+      const date=new Date(mf.updated_at);
+      if(Number.isFinite(date.getTime())){updated.dateTime=date.toISOString();updated.textContent=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(date).replace(/\//g,'-');}else updated.textContent='暂未提供';
+      const zipURL=new URL(`./sifli57/${mf.package}`,document.baseURI).href;
+      const flasher=new URL(mf.flasher_url||'https://wiki.sifli.com/tools/sftool/index.html');
+      flasher.searchParams.set('chip',mf.chip);
+      flasher.searchParams.set('flash',(mf.memory||'nor').toLowerCase());
+      flasher.searchParams.set('zip',zipURL);
+      if(sifliFlash){sifliFlash.href=flasher.href;sifliFlash.removeAttribute('hidden');}
+      if(sifliPackage){sifliPackage.href=zipURL;sifliPackage.hidden=false;}
+      selector.options[0].textContent=`当前版本 · ${mf.version}`;
+      manifestReady=true;showInstaller();
+      const url=new URL(location.href);url.searchParams.set('device','sifli57');url.searchParams.delete('version');history.replaceState(null,'',url);
+      const notes=mf.notes||[`ChenRead ${mf.chenread_version||mf.version} 思澈版：完整 chenread 系统移植，含微信读书/书架/文件管理/设置，锁屏 PIN、WiFi 与硬件能力查询已接线。`,'通过官方 SiFli Web Flasher 在线烧录；支持整片擦除后首刷。'];
+      const list=document.getElementById('release-notes-list');
+      document.getElementById('release-notes-title').textContent=`思澈 SF32LB57 · ${mf.version} · 说明`;
+      list.replaceChildren(...notes.map(n=>Object.assign(document.createElement('li'),{textContent:n})));
+    }catch(error){if(current!==request)return;version.textContent='读取失败';updated.textContent='暂不可用';hint.textContent='思澈固件清单暂不可用，请稍后刷新。';showInstaller();}
+  }
   async function selectRelease(){
     const current=++request, model=models[device], clickedDevice=device, choice=releases.get(selector.value);
     manifestReady=false;selected=null;hideDownloads();version.textContent=updated.textContent='读取中…';updated.removeAttribute('datetime');
     document.dispatchEvent(new CustomEvent('kiikoread:release-loading'));showInstaller();
+    if(clickedDevice==='sifli57')return selectSifli(current);
     try{
       if(!choice)throw Error('Unknown release');
       const manifestURL=new URL(choice.manifest,document.baseURI).href;
@@ -78,11 +114,19 @@
     document.getElementById('tf-guide').href=device==='metalio'?'./metalio/#tf':'./manual/#update';
     document.getElementById('tf-instructions').replaceChildren(document.createTextNode('升级文件名保持 '),Object.assign(document.createElement('code'),{textContent:model.filename}),document.createTextNode('，放入 TF 卡根目录。这是应用升级包，不能代替完整 USB 包。'));
     document.getElementById('usb-instructions').textContent=device==='metalio'?'支持直接从当前 S31 固件刷入，无需先恢复官方系统。进入 BOOT 下载模式再连接，关闭其他占用串口的页面。兼容分区默认保留设置；校验后直接刷入，不做刷前备份，写后由设备核验 MD5。':'安装时保留数据：不要勾选「擦除设备」。无法连接时，先在设置中进入 BOOT 模式。';
-    document.getElementById('ota-instructions').textContent=device==='metalio'?'先通过 USB 或 TF 卡安装兼容的 Metalio 基础包，再连接 Wi-Fi，在「设置 → 系统升级」检查更新。GitHub Pages 优先，官网备用；保留设置与 TF 文件。':'连接 Wi-Fi，在「设置 → 系统升级」检查更新。GitHub Pages 优先，官网作为备用来源；旧版本先按兼容说明升级基础包。';
-    hint.textContent='设备、版本与刷机包一一对应。安装前会校验固件身份与完整性。';
+    document.getElementById('ota-instructions').textContent=device==='metalio'?'先通过 USB 或 TF 卡安装兼容的 Metalio 基础包，再连接 Wi-Fi，在「设置 → 系统升级」检查更新。GitHub Pages 优先，官网备用；保留设置与 TF 文件。':device==='sifli57'?'思澈版通过官方 Web Flasher 在线烧录完整固件包；设备端暂不支持联网 OTA，后续版本会增加。':'连接 Wi-Fi，在「设置 → 系统升级」检查更新。GitHub Pages 优先，官网作为备用来源；旧版本先按兼容说明升级基础包。';
+    document.querySelector('.ota-source').textContent=device==='sifli57'?'官方烧录器 ↗':(device==='metalio'?'GitHub 优先 ↗':'GitHub 优先 ↗');
+    if(device==='sifli57'){
+      document.getElementById('rc88-bin-download').hidden=true;
+      hint.textContent='思澈版固件含完整系统与预装应用，通过官方在线烧录器整包写入。';
+    }else hint.textContent='设备、版本与刷机包一一对应。安装前会校验固件身份与完整性。';
     releases=new Map([[model.manifest,{manifest:model.manifest}]]);
     selector.replaceChildren(Object.assign(document.createElement('option'),{value:model.manifest,textContent:'最新版本 · 读取中'}));
     version.textContent=updated.textContent='读取中…';syncControls();showInstaller();
+    if(device==='sifli57'){
+      selector.replaceChildren(Object.assign(document.createElement('option'),{value:model.manifest,textContent:'当前版本 · 读取中'}));
+      catalogReady=true;syncControls();await selectRelease();return;
+    }
     try{
       const catalog=await readJSON(model.catalog);if(current!==request)return;
       if(catalog.schema!==1||!Array.isArray(catalog.releases))throw Error('Invalid catalog');

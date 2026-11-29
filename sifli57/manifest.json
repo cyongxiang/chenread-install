@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "name": "ChenRead 思澈版",
+  "version": "0.5.1-sifli57",
+  "chenread_version": "0.5.1",
+  "board": "sf32lb57-epd-gyd7n6_hcpu",
+  "chip": "SF32LB57",
+  "memory": "nor",
+  "flasher_url": "https://wiki.sifli.com/tools/sftool/index.html",
+  "updated_at": "2026-11-29T10:20:58+08:00",
+  "package": "chenread-0.5.1-sifli57.zip",
+  "files": {
+    "ftab.bin": {
+      "size": 11288,
+      "address": "0x12000000",
+      "sha256": "881b8b8bb3e6d097fe7ae1f43c7ac3fbc9fd772c5f36fa6564f8c81ef457158b"
+    },
+    "bootloader.bin": {
+      "size": 40312,
+      "address": "0x12010000",
+      "sha256": "fd135d9867b71e776173e16a7b30cf61b342778bc7e79e941e84e9aa9b0d8620"
+    },
+    "ER_IROM1.bin": {
+      "size": 3637628,
+      "address": "0x12020000",
+      "sha256": "f29cc0b894324fdc296db6ec4ec9fceaa325ab0444a13f638940aa7934be093e"
+    },
+    "ER_IROM2.bin": {
+      "size": 6706352,
+      "address": "0x123BD800",
+      "sha256": "3b8715a08a6ebd429d005b079aab59472cc55f14bbe767a77f69562e0ca3371c"
+    },
+    "acpu.bin": {
+      "size": 907440,
+      "address": "0x12A23800",
+      "sha256": "88959e888dc4b84cb13fca09def8edfff14413e5db783fc5cf0c8ee663490d0a"
+    },
+    "epd_waveform.bin": {
+      "size": 253544,
+      "address": "0x12B05800",
+      "sha256": "2aaedd965ebd1092026b3235e2b204aa615ef1d33e1743f01c367cf68657d46d"
+    },
+    "fs_root.bin": {
+      "size": 4696064,
+      "address": "0x12B45800",
+      "sha256": "0d982a5f0ea91b75ecd96167e8ddf1a62a26d2bf81cae4f4cf066eafd4a886aa"
+    },
+    "dfu.bin": {
+      "size": 80792,
+      "address": "0x12FC0000",
+      "sha256": "e76a73f0de84e88c8be735c1406eab4ecc0383d23e8094a50030cf8a4ce82217"
+    }
+  },
+  "package_sha256": "35c3d200090d29c1cb63edc96b10c112d8d47c8606b7cc456a7ab4e6a53ca179",
+  "package_size": 11538179
+}
