@@ -15,21 +15,24 @@
 
 ## 在线烧录
 
-本固件包 `chenread-0.5.1-sifli57.zip` 已按思澈官方 `sftool_param.json` 格式打包，可直接用官方 Web Flasher 在线烧录：
+本固件包 `chenread-0.5.1-sifli57.zip` 已按思澈官方 `sftool_param.json` 格式打包。本站已内置官方 Web Flasher 的同一份前端（HTML/JS/CSS/WASM 原样镜像），**无需跳转到 wiki.sifli.com**，直接在本站打开烧录器：
 
 ```
-https://wiki.sifli.com/tools/sftool/index.html?chip=SF32LB57&flash=nor&zip=<本 ZIP 的直链>
+https://chenread.pages.dev/tools/sftool/index.html?chip=SF32LB57&flash=nor&zip=<本 ZIP 的直链>
 ```
+
+> 说明：WebSerial 串口权限要求页面位于浏览器顶层上下文，因此不能用 iframe 把官方站嵌进发布站；把官方前端镜像到本站同域名下，效果等同内嵌，且避免在外部站与发布站之间来回跳转。
 
 步骤：
 
-1. 电脑用 Chrome / Edge 打开上面的链接（ZIP 会自动载入）。
-2. 用数据线连接开发板 USB（串口）。
-3. 点「连接设备」选择对应串口。
-4. 首刷建议在烧录器中勾选「整片擦除」，再点「开始烧录」。
-5. 烧录完成后设备自动重启进入 chenread。
+1. 电脑用 Chrome / Edge 打开发布站的思澈卡片，点「打开在线烧录器」（ZIP 会自动载入）。
+2. 用**数据线**连接开发板 USB（串口），确认设备管理器中出现的串口号。
+3. 点「选择串口」选中该串口。
+4. 若提示「无法进入调试模式：等待串口数据超时」：这是芯片没进下载模式，不是网页问题。先把板子断电，按住 BOOT 键再上电（或按 RESET 后立刻点「开始烧录」），让芯片停在 bootrom；也可尝试换 USB 口/数据线、关闭占用该串口的其它程序。
+5. 首刷建议勾选「整片擦除」，再点「开始烧录」。
+6. 烧录完成后设备自动重启进入 chenread。
 
-> 在线烧录核心为思澈官方开源工具 sftool（Apache-2.0）编译的 WebAssembly 模块，通过浏览器 WebSerial 与芯片通信，无需安装客户端。
+> 在线烧录核心为思澈官方开源工具 sftool（Apache-2.0）编译的 WebAssembly 模块，通过浏览器 WebSerial 与芯片通信，无需安装客户端。镜像文件位于 `tools/sftool/`：JS/CSS/WASM 与官方资源逐字节一致，只在 HTML 页头加了一行「返回 chenread 固件发布站」链接。
 
 ## 命令行烧录（可选）
 

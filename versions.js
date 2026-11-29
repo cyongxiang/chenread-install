@@ -56,7 +56,7 @@
       const date=new Date(mf.updated_at);
       if(Number.isFinite(date.getTime())){updated.dateTime=date.toISOString();updated.textContent=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(date).replace(/\//g,'-');}else updated.textContent='暂未提供';
       const zipURL=new URL(`./sifli57/${mf.package}`,document.baseURI).href;
-      const flasher=new URL(mf.flasher_url||'https://wiki.sifli.com/tools/sftool/index.html');
+      const flasher=new URL(mf.flasher_url||'./tools/sftool/index.html',document.baseURI);
       flasher.searchParams.set('chip',mf.chip);
       flasher.searchParams.set('flash',(mf.memory||'nor').toLowerCase());
       flasher.searchParams.set('zip',zipURL);
@@ -65,7 +65,7 @@
       selector.options[0].textContent=`当前版本 · ${mf.display_name||mf.version}`;
       manifestReady=true;showInstaller();
       const url=new URL(location.href);url.searchParams.set('device','sifli57');url.searchParams.delete('version');history.replaceState(null,'',url);
-      const notes=mf.notes||[`ChenRead ${mf.chenread_version||mf.version} 思澈版（思澈 0.5.1）：完整 chenread 系统移植，含微信读书/书架/文件管理/设置，锁屏 PIN、WiFi 与硬件能力查询已接线。`,'通过官方 SiFli Web Flasher 在线烧录；支持整片擦除后首刷。','本版修复启动路径：硬件自检移出 GUI 线程，不再打断开机 WiFi 连接；新增分阶段启动日志便于真机排障。'];
+      const notes=mf.notes||[`ChenRead ${mf.chenread_version||mf.version} 思澈版（思澈 0.5.1）：完整 chenread 系统移植，含微信读书/书架/文件管理/设置，锁屏 PIN、WiFi 与硬件能力查询已接线。`,'本站已内置官方 SiFli Web Flasher，点击「打开在线烧录器」即可直接烧录；ZIP 自动载入。若串口超时，请断电按住 BOOT 键上电或按 RESET 后立即开始烧录。','本版修复启动路径：硬件自检移出 GUI 线程，不再打断开机 WiFi 连接；新增分阶段启动日志便于真机排障。'];
       const list=document.getElementById('release-notes-list');
       document.getElementById('release-notes-title').textContent=`思澈 SF32LB57 · ${mf.display_name||mf.version} · 说明`;
       list.replaceChildren(...notes.map(n=>Object.assign(document.createElement('li'),{textContent:n})));
