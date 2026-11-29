@@ -1,6 +1,9 @@
-# ChenRead 思澈版 0.5.1-sifli57
+# ChenRead 思澈 0.5.1
 
-完整的 chenread 0.5.1 系统移植到思澈 SF32LB57（sf32lb57-epd-gyd7n6_hcpu，4.7 寸 684×1216 墨水屏）的测试固件。
+完整的 chenread 0.5.1 系统移植到思澈 SF32LB57（sf32lb57-epd-gyd7n6_hcpu，4.7 寸 684×1216 墨水屏）的公测固件。
+
+> 版本说明：对外称「思澈 0.5.1」；技术标识 `0.5.1-sifli57` 仅用于文件名与清单，
+> 与「小纸 Pico 0.5.1」「Metalio 0.5.1-metalio-s31」三条发布线严格独立，互不覆盖。
 
 ## 包含内容
 
@@ -37,6 +40,23 @@ sftool -c SF32LB57 -m nor -p COMxx -b 460800 write_flash --verify -e @sftool_par
 ```
 
 或按 `sftool_param.json` 里列出的文件/地址逐段写入。
+
+## 本版启动路径修复（针对"打开桌面卡死"）
+
+- 硬件能力自检（WiFi 频段/网络/麦克风/翻页器查询）已从 GUI 启动线程移到独立低优先级线程，且不再调用 `wlan_service_set_band`——原实现会在首帧阶段打断开机 WiFi 扫描/连接并取全局互斥锁。
+- 启动过程增加 6 段串口日志；若真机出现白屏或触摸无响应，从串口最后一行即可定位卡点：
+
+```
+[chenrd] boot stage 1/6: settings init
+[chenrd] boot stage 2/6: framebuffer alloc
+[chenrd] boot stage 3/6: home page enter
+[chenrd] boot stage 4/6: LVGL input layer
+[chenrd] boot stage 5/6: first frame push
+[chenrd] boot stage 6/6: desktop ready
+[chenrd] HW: 5G=... net_ready=... mic=... asr=... pageturn_central=...
+```
+
+若停在 stage 2，多为 PSRAM 分配失败；停在 stage 5 且出现 `panel push FAILED`，说明 LCD 设备未就绪。请把串口日志完整发回。
 
 ## 已知限制
 

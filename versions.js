@@ -52,7 +52,7 @@
     try{
       const mf=await readJSON('./sifli57/manifest.json');if(current!==request)return;
       if(mf.schema!==1||mf.chip!=='SF32LB57'||!mf.package)throw Error('Invalid sifli manifest');
-      version.textContent=mf.version;
+      version.textContent=mf.display_name||mf.version;
       const date=new Date(mf.updated_at);
       if(Number.isFinite(date.getTime())){updated.dateTime=date.toISOString();updated.textContent=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(date).replace(/\//g,'-');}else updated.textContent='暂未提供';
       const zipURL=new URL(`./sifli57/${mf.package}`,document.baseURI).href;
@@ -62,12 +62,12 @@
       flasher.searchParams.set('zip',zipURL);
       if(sifliFlash){sifliFlash.href=flasher.href;sifliFlash.removeAttribute('hidden');}
       if(sifliPackage){sifliPackage.href=zipURL;sifliPackage.hidden=false;}
-      selector.options[0].textContent=`当前版本 · ${mf.version}`;
+      selector.options[0].textContent=`当前版本 · ${mf.display_name||mf.version}`;
       manifestReady=true;showInstaller();
       const url=new URL(location.href);url.searchParams.set('device','sifli57');url.searchParams.delete('version');history.replaceState(null,'',url);
-      const notes=mf.notes||[`ChenRead ${mf.chenread_version||mf.version} 思澈版：完整 chenread 系统移植，含微信读书/书架/文件管理/设置，锁屏 PIN、WiFi 与硬件能力查询已接线。`,'通过官方 SiFli Web Flasher 在线烧录；支持整片擦除后首刷。'];
+      const notes=mf.notes||[`ChenRead ${mf.chenread_version||mf.version} 思澈版（思澈 0.5.1）：完整 chenread 系统移植，含微信读书/书架/文件管理/设置，锁屏 PIN、WiFi 与硬件能力查询已接线。`,'通过官方 SiFli Web Flasher 在线烧录；支持整片擦除后首刷。','本版修复启动路径：硬件自检移出 GUI 线程，不再打断开机 WiFi 连接；新增分阶段启动日志便于真机排障。'];
       const list=document.getElementById('release-notes-list');
-      document.getElementById('release-notes-title').textContent=`思澈 SF32LB57 · ${mf.version} · 说明`;
+      document.getElementById('release-notes-title').textContent=`思澈 SF32LB57 · ${mf.display_name||mf.version} · 说明`;
       list.replaceChildren(...notes.map(n=>Object.assign(document.createElement('li'),{textContent:n})));
     }catch(error){if(current!==request)return;version.textContent='读取失败';updated.textContent='暂不可用';hint.textContent='思澈固件清单暂不可用，请稍后刷新。';showInstaller();}
   }

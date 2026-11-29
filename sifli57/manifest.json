@@ -1,13 +1,15 @@
 {
   "schema": 1,
   "name": "ChenRead 思澈版",
+  "display_name": "思澈 0.5.1",
+  "product": "sifli57",
   "version": "0.5.1-sifli57",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "https://wiki.sifli.com/tools/sftool/index.html",
-  "updated_at": "2026-11-29T10:20:58+08:00",
+  "updated_at": "2026-11-29T10:35:04+08:00",
   "package": "chenread-0.5.1-sifli57.zip",
   "files": {
     "ftab.bin": {
@@ -23,7 +25,7 @@
     "ER_IROM1.bin": {
       "size": 3637628,
       "address": "0x12020000",
-      "sha256": "f29cc0b894324fdc296db6ec4ec9fceaa325ab0444a13f638940aa7934be093e"
+      "sha256": "9a7cb323bd483f8d713244a6384be4f2bee9dc760003a4f5b1b28f0034d72269"
     },
     "ER_IROM2.bin": {
       "size": 6706352,
@@ -43,7 +45,7 @@
     "fs_root.bin": {
       "size": 4696064,
       "address": "0x12B45800",
-      "sha256": "0d982a5f0ea91b75ecd96167e8ddf1a62a26d2bf81cae4f4cf066eafd4a886aa"
+      "sha256": "76eedf67191ffcd2ed418d3f1b9725b13a1b5a72e2b857c9d80c287a73feb30f"
     },
     "dfu.bin": {
       "size": 80792,
@@ -51,6 +53,6 @@
       "sha256": "e76a73f0de84e88c8be735c1406eab4ecc0383d23e8094a50030cf8a4ce82217"
     }
   },
-  "package_sha256": "35c3d200090d29c1cb63edc96b10c112d8d47c8606b7cc456a7ab4e6a53ca179",
-  "package_size": 11538179
+  "package_sha256": "94409d43bb9a1669519767ea945491ed8321bcc760a910ec3c2a4a0f10b5c071",
+  "package_size": 11538278
 }
