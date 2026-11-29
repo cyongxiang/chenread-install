@@ -8,8 +8,8 @@
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
-  "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-11-29T10:35:04+08:00",
+  "flasher_url": "https://wiki.sifli.com/tools/sftool/index.html",
+  "updated_at": "2026-11-29T11:52:08+08:00",
   "package": "chenread-0.5.1-sifli57.zip",
   "files": {
     "ftab.bin": {
@@ -44,7 +44,7 @@
     },
     "fs_root.bin": {
       "size": 4696064,
-      "address": "0x12B45800",
+      "address": "0x12B45000",
       "sha256": "76eedf67191ffcd2ed418d3f1b9725b13a1b5a72e2b857c9d80c287a73feb30f"
     },
     "dfu.bin": {
@@ -53,6 +53,6 @@
       "sha256": "e76a73f0de84e88c8be735c1406eab4ecc0383d23e8094a50030cf8a4ce82217"
     }
   },
-  "package_sha256": "94409d43bb9a1669519767ea945491ed8321bcc760a910ec3c2a4a0f10b5c071",
-  "package_size": 11538278
+  "package_sha256": "3b20b86fe667e64bcdec54e8ee21127e9a9fbdcfe1f83d6c31dfc515ed8aaa46",
+  "package_size": 11538279
 }
