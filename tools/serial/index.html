@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<title>chenread 串口日志查看器</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#0d1b2e;--line:#1e3350;--txt:#dce8f5;--dim:#8aa2bd;--acc:#5eead4;--warn:#fbbf24;--err:#f87171;--ok:#4ade80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;padding:24px}
+main{max-width:1000px;margin:0 auto}
+a{color:var(--acc);text-decoration:none}
+h1{font-size:24px;margin:8px 0 4px}
+h2{font-size:14px;letter-spacing:.08em;color:var(--dim);margin:0 0 10px;text-transform:uppercase}
+.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--acc)}
+p{color:var(--dim);margin:6px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+.step{display:flex;gap:12px;align-items:flex-start;margin:8px 0}
+.step b{flex:0 0 24px;height:24px;border-radius:50%;background:#16324f;color:var(--acc);display:grid;place-items:center;font-size:12px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:inherit;border-radius:8px;padding:9px 16px;cursor:pointer;border:1px solid var(--line);background:#16324f;color:var(--txt)}
+button.primary{background:var(--acc);color:#05202a;border-color:var(--acc);font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+select{font:inherit;background:#16324f;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.state{font-size:12px;color:var(--dim);margin-left:auto}
+.state.on{color:var(--ok)}.state.off{color:var(--warn)}
+#log{background:#040b14;border:1px solid var(--line);border-radius:8px;padding:12px;height:52vh;overflow:auto;white-space:pre-wrap;word-break:break-all;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;margin:12px 0}
+.ln{border-left:2px solid transparent;padding-left:8px}
+.ln.stage{color:var(--acc);border-left-color:var(--acc)}
+.ln.err{color:var(--err);border-left-color:var(--err)}
+.ln.hw{color:var(--warn)}
+.ts{color:#54708c;margin-right:8px}
+.hint{font-size:12px;color:var(--dim);border-left:3px solid var(--warn);padding-left:10px;margin:10px 0}
+code{background:#16324f;padding:1px 6px;border-radius:4px;color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">CHENREAD · DIAGNOSTICS</p>
+<h1>串口日志查看器</h1>
+<p>抓取思澈开发板开机时的串口输出，用来定位白屏卡在哪一步。</p>
+
+<section class="panel">
+  <h2>操作步骤</h2>
+  <div class="step"><b>1</b><span>回到烧录器页面，点「<strong>断开串口</strong>」释放串口（同一时间只能有一个页面占用它）。</span></div>
+  <div class="step"><b>2</b><span>在本页点「<strong>连接串口</strong>」，选择与刚才烧录时相同的 COM 口。</span></div>
+  <div class="step"><b>3</b><span>按开发板上的 <strong>RESET</strong> 键（或断电再上电），日志会自动出现在这里。</span></div>
+  <div class="step"><b>4</b><span>等 10 秒左右，点「<strong>复制全部日志</strong>」，把内容发给我。</span></div>
+  <p class="hint">如果这里完全没有输出，说明主固件根本没跑到串口初始化阶段——那就是引导/分区问题，不是 chenrd 应用问题，同样把空白结果告诉我。</p>
+</section>
+
+<section class="panel">
+  <h2>连接</h2>
+  <div class="controls">
+    <button id="connect" class="primary" type="button">连接串口</button>
+    <button id="disconnect" type="button" disabled>断开</button>
+    <label>波特率
+      <select id="baud">
+        <option value="1000000" selected>1,000,000</option>
+        <option value="460800">460,800</option>
+        <option value="115200">115,200</option>
+      </select>
+    </label>
+    <button id="clear" type="button">清空</button>
+    <button id="copy" type="button">复制全部日志</button>
+    <span class="state off" id="state">未连接</span>
+  </div>
+  <div id="log" aria-live="polite"></div>
+  <p id="note">用电脑 Chrome / Edge 打开本页，并通过 HTTPS 访问（微信内置浏览器无法使用串口）。</p>
+</section>
+</main>
+
+<script type="module">
+const logEl=document.getElementById('log'),stateEl=document.getElementById('state');
+const btnConnect=document.getElementById('connect'),btnDisconnect=document.getElementById('disconnect');
+const btnClear=document.getElementById('clear'),btnCopy=document.getElementById('copy'),baudSel=document.getElementById('baud');
+let port=null,reader=null,keepReading=false,lines=[];
+
+function setState(text,cls){stateEl.textContent=text;stateEl.className='state '+cls;}
+function addLine(text,cls=''){
+  const now=new Date(),ts=now.toTimeString().slice(0,8);
+  lines.push(ts+'  '+text);
+  const div=document.createElement('div');div.className='ln '+cls;
+  const stamp=document.createElement('span');stamp.className='ts';stamp.textContent=ts;
+  div.append(stamp,document.createTextNode(text));
+  logEl.appendChild(div);
+  logEl.scrollTop=logEl.scrollHeight;
+  while(logEl.childElementCount>4000)logEl.removeChild(logEl.firstChild);
+}
+function classify(t){
+  if(/\[chenrd\]\s*boot stage|panel push FAILED/.test(t))return 'stage';
+  if(/error|fail|assert|hardfault|abort/i.test(t))return 'err';
+  if(/\[chenrd\]\s*HW:/.test(t))return 'hw';
+  return '';
+}
+async function pump(){
+  const decoder=new TextDecoderStream();
+  const closed=port.readable.pipeTo(decoder.writable);
+  reader=decoder.readable.getReader();
+  let buf='';
+  try{
+    while(keepReading){
+      const {value,done}=await reader.read();
+      if(done)break;
+      buf+=value;
+      let i;
+      while((i=buf.indexOf('\n'))>=0){
+        const line=buf.slice(0,i).replace(/\r$/,'');buf=buf.slice(i+1);
+        if(line)addLine(line,classify(line));
+      }
+    }
+    if(buf)addLine(buf,classify(buf));
+  }catch(e){
+    if(keepReading)addLine('[读取中断] '+(e?.message||e),'err');
+  }finally{
+    try{reader.releaseLock();}catch{}
+    reader=null;
+    try{await closed;}catch{}
+  }
+}
+btnConnect.addEventListener('click',async()=>{
+  if(!window.isSecureContext||!('serial' in navigator)){
+    addLine('当前浏览器不支持串口，请用电脑 Chrome / Edge 并通过 HTTPS 打开。','err');return;
+  }
+  try{
+    port=await navigator.serial.requestPort();
+    await port.open({baudRate:Number(baudSel.value),dataBits:8,stopBits:1,parity:'none',flowControl:'none',bufferSize:65536});
+    keepReading=true;
+    setState('已连接 '+baudSel.value,'on');
+    btnConnect.disabled=true;btnDisconnect.disabled=false;
+    addLine('=== 串口已连接，请按开发板 RESET 键 ===','stage');
+    pump();
+  }catch(e){
+    if(e?.name!=='NotFoundError')addLine('[连接失败] '+(e?.message||e),'err');
+    setState('连接失败','off');
+  }
+});
+btnDisconnect.addEventListener('click',async()=>{
+  keepReading=false;
+  try{await reader?.cancel();}catch{}
+  try{await port?.close();}catch{}
+  port=null;
+  setState('已断开','off');
+  btnConnect.disabled=false;btnDisconnect.disabled=true;
+  addLine('=== 串口已断开 ===');
+});
+btnClear.addEventListener('click',()=>{logEl.replaceChildren();lines=[];});
+btnCopy.addEventListener('click',async()=>{
+  const text=lines.join('\n')||'(无日志)';
+  try{await navigator.clipboard.writeText(text);addLine('=== 日志已复制到剪贴板 ===','stage');}
+  catch{addLine('复制失败，请手动选中日志文本。','err');}
+});
+addLine('等待连接串口…');
+</script>
+</body>
+</html>
