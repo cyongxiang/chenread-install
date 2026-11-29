@@ -44,9 +44,10 @@ code{background:#16324f;padding:1px 6px;border-radius:4px;color:var(--acc)}
 <section class="panel">
   <h2>操作步骤</h2>
   <div class="step"><b>1</b><span>回到烧录器页面，点「<strong>断开串口</strong>」释放串口（同一时间只能有一个页面占用它）。</span></div>
-  <div class="step"><b>2</b><span>在本页点「<strong>连接串口</strong>」，选择与刚才烧录时相同的 COM 口。</span></div>
-  <div class="step"><b>3</b><span>按开发板上的 <strong>RESET</strong> 键（或断电再上电），日志会自动出现在这里。</span></div>
+  <div class="step"><b>2</b><span>在本页点「<strong>连接串口</strong>」，选择与刚才烧录时相同的 COM 口。连接时会<strong>自动拉低 DTR/RTS 释放复位</strong>。</span></div>
+  <div class="step"><b>3</b><span>如果连接后没有自动出现日志，点「<strong>软复位芯片</strong>」发一个 RTS 复位脉冲；或者<strong>拔掉 USB 线等 5 秒再插上</strong>（最可靠的断电重启）。</span></div>
   <div class="step"><b>4</b><span>等 10 秒左右，点「<strong>复制全部日志</strong>」，把内容发给我。</span></div>
+  <p class="hint">你这台是成品外壳版：顶部 3 个细长孔是 GPADC 功能键（电源/菜单），不是硬件 RESET；硬件复位键 S4 只在裸开发板上。所以请用它下面的「软复位芯片」或拔插 USB，不要找 RESET 键。</p>
   <p class="hint">如果这里完全没有输出，说明主固件根本没跑到串口初始化阶段——那就是引导/分区问题，不是 chenrd 应用问题，同样把空白结果告诉我。</p>
 </section>
 
@@ -55,6 +56,7 @@ code{background:#16324f;padding:1px 6px;border-radius:4px;color:var(--acc)}
   <div class="controls">
     <button id="connect" class="primary" type="button">连接串口</button>
     <button id="disconnect" type="button" disabled>断开</button>
+    <button id="reset" type="button" disabled>软复位芯片</button>
     <label>波特率
       <select id="baud">
         <option value="1000000" selected>1,000,000</option>
@@ -73,8 +75,9 @@ code{background:#16324f;padding:1px 6px;border-radius:4px;color:var(--acc)}
 
 <script type="module">
 const logEl=document.getElementById('log'),stateEl=document.getElementById('state');
-const btnConnect=document.getElementById('connect'),btnDisconnect=document.getElementById('disconnect');
+const btnConnect=document.getElementById('connect'),btnDisconnect=document.getElementById('disconnect'),btnReset=document.getElementById('reset');
 const btnClear=document.getElementById('clear'),btnCopy=document.getElementById('copy'),baudSel=document.getElementById('baud');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let port=null,reader=null,keepReading=false,lines=[];
 
 function setState(text,cls){stateEl.textContent=text;stateEl.className='state '+cls;}
@@ -126,10 +129,12 @@ btnConnect.addEventListener('click',async()=>{
   try{
     port=await navigator.serial.requestPort();
     await port.open({baudRate:Number(baudSel.value),dataBits:8,stopBits:1,parity:'none',flowControl:'none',bufferSize:65536});
+    // 关键：官方烧录器打开后立刻拉低 DTR/RTS 释放复位，否则芯片可能被 RTS 按住一直复位、串口无输出。
+    await port.setSignals({dataTerminalReady:false,requestToSend:false});
     keepReading=true;
     setState('已连接 '+baudSel.value,'on');
-    btnConnect.disabled=true;btnDisconnect.disabled=false;
-    addLine('=== 串口已连接，请按开发板 RESET 键 ===','stage');
+    btnConnect.disabled=true;btnDisconnect.disabled=false;btnReset.disabled=false;
+    addLine('=== 串口已连接（DTR/RTS 已释放），请按「软复位芯片」或拔插 USB ===','stage');
     pump();
   }catch(e){
     if(e?.name!=='NotFoundError')addLine('[连接失败] '+(e?.message||e),'err');
@@ -142,8 +147,18 @@ btnDisconnect.addEventListener('click',async()=>{
   try{await port?.close();}catch{}
   port=null;
   setState('已断开','off');
-  btnConnect.disabled=false;btnDisconnect.disabled=true;
+  btnConnect.disabled=false;btnDisconnect.disabled=true;btnReset.disabled=true;
   addLine('=== 串口已断开 ===');
+});
+btnReset.addEventListener('click',async()=>{
+  if(!port)return;
+  try{
+    // 与官方烧录器连接序列一致：RTS 断言 -> 保持 -> 释放
+    await port.setSignals({dataTerminalReady:false,requestToSend:true});
+    await sleep(120);
+    await port.setSignals({dataTerminalReady:false,requestToSend:false});
+    addLine('=== 已发送复位脉冲，等待启动日志 ===','stage');
+  }catch(e){addLine('[复位失败] '+(e?.message||e),'err');}
 });
 btnClear.addEventListener('click',()=>{logEl.replaceChildren();lines=[];});
 btnCopy.addEventListener('click',async()=>{
