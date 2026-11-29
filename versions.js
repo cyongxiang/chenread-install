@@ -65,7 +65,7 @@
       selector.options[0].textContent=`当前版本 · ${mf.display_name||mf.version}`;
       manifestReady=true;showInstaller();
       const url=new URL(location.href);url.searchParams.set('device','sifli57');url.searchParams.delete('version');history.replaceState(null,'',url);
-      const notes=mf.notes||[`ChenRead ${mf.chenread_version||mf.version} 思澈版（思澈 0.5.1）：完整 chenread 系统移植，含微信读书/书架/文件管理/设置，锁屏 PIN、WiFi 与硬件能力查询已接线。`,'本站内置官方 SiFli Web Flasher，并吸收 BoBo 站的 DTR+RTS 握手修复（官方版仅切 RTS，在 57x EPD 板上会串口超时）；整片擦除超时放宽到 90 秒。若仍超时，请断电按住 BOOT 键上电或按 RESET 后立即开始烧录。','本版修复启动路径：硬件自检移出 GUI 线程，不再打断开机 WiFi 连接；新增分阶段启动日志便于真机排障。'];
+      const notes=mf.notes||[`ChenRead ${mf.chenread_version||mf.version} 思澈版（思澈 0.5.1）：完整 chenread 系统移植，含微信读书/书架/文件管理/设置，锁屏 PIN、WiFi 与硬件能力查询已接线。`,'本站内置官方 SiFli Web Flasher，并吸收 BoBo 站的 DTR+RTS 握手修复（官方版仅切 RTS，在 57x EPD 板上会串口超时）；整片擦除超时放宽到 90 秒；烧录完成自动发软复位重启。若仍超时，请断电按住 BOOT 键上电或按 RESET 后立即开始烧录。','本版修复启动路径：硬件自检移出 GUI 线程，不再打断开机 WiFi 连接；新增分阶段启动日志便于真机排障。'];
       const list=document.getElementById('release-notes-list');
       document.getElementById('release-notes-title').textContent=`思澈 SF32LB57 · ${mf.display_name||mf.version} · 说明`;
       list.replaceChildren(...notes.map(n=>Object.assign(document.createElement('li'),{textContent:n})));

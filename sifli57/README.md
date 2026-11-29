@@ -41,6 +41,7 @@ https://chenread.pages.dev/tools/sftool/index.html?chip=SF32LB57&flash=nor&zip=<
 - **DTR+RTS 握手**：官方连接时只切 RTS；本站先置 DTR=1 再切 RTS，适配 SF32LB57 EPD（gyd7n6）的自动下载电路。官方原版在该板上会报「无法进入调试模式：等待串口数据超时」。
 - 打开串口时 DTR/RTS 同时拉低。
 - 整片擦除超时 30 秒 → 90 秒（本包 11.5MB）。
+- 烧录完成后由脚本发送软复位命令，设备自动重启（官方定义该方法但从未调用）。
 - 页头增加「返回 chenread 固件发布站」链接。
 
 WASM 协议模块与固件包本身未改动；若补丁后仍无法连接，再按上面的 BOOT/RESET 手动方式操作。
