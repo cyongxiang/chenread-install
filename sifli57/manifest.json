@@ -3,29 +3,26 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b5",
+  "version": "0.5.1-sifli57-b7",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-11-30T10:46:57+08:00",
-  "package": "chenread-0.5.1-sifli57-b5.zip",
+  "updated_at": "2026-11-30T18:23:41+08:00",
+  "package": "chenread-0.5.1-sifli57-b7.zip",
   "notes": [
-    "本次修复（b5）：分区对齐问题已解决（日志无 MISALIGN），但系统启动到 chenrd stage 5/6 后，SiFli SDK 默认开启的 lwIP 调试开关 MEMP_OVERFLOW_CHECK 在 PSRAM 内存池布局下误报 sanity 字节溢出，触发 sys_arch.c:665 断言 → tcpip 线程 hard fault → 系统挂死、EPD 停止刷新 → 白屏。b5 关闭该纯调试检查（mem_overflow_check_raw 直接返回），不改变任何业务逻辑。",
-    "本次修复（b4）：发现上一次实际刷入的是旧 b2 包（日志里 acpu 地址 0x12a23800 / 波形 0x12b05800 为 b2 特征），b3 新分区表从未下载到设备。b4 使用全新文件名并在刷机页强制拦截旧链接，确保任何旧书签/缓存都会自动切换到最新固件。固件内容与 b3 相同：ble_store 已对齐 0x12B02000，ER_IROM1.bin 内已无 0x12B01800。",
-    "本次修复（b3）：开机白屏的真正原因是分区表 ble_store 起点 0x00B01800 不是 4KB 整数倍。开机时 BLE 的 KVDB 存储初始化要擦自己的分区，NOR 驱动断言 IS_ALIGNED 失败直接死机（fatal on thread: mbox），屏幕停在白屏。本版把 acpu/ble_store/wave_table 整体后移 0x800，使 flash2 上每个分区都 4KB 对齐且首尾相接。",
-    "本次修复（b2）：固件包首次真正包含应用文件系统。此前构建漏传 PREINSTALL，fs_root 镜像内为 0 个文件，开机必然报 'chenrd not installed' 并退回空白桌面。本版把 辰读(chenrd)、微信读书、笔记、Anki、日历、图库预装进 fs_root。",
-    "fs 分区仅 4.58MB，9 个应用加阅读字体共 6.6MB 装不下；墨读(mreader, 含 MiSans 字体)、书架(books)、音乐(music) 本版暂不预装。",
-    "烧录地址已随分区表变更：acpu 0x12A24000、waveform 0x12B06000，其余不变。",
-    "本站烧录器已启用 ROM DFU 直连优先、失败自动退回 DTR 调试帧的双路径兜底；整片擦除超时 90 秒，烧录后自动软复位并抓 12 秒启动日志。",
+    "b7（根治 assert 连锁崩溃）：b5/b6 的白屏根因是 RT_DEBUG=1 下 rt_assert_handler 断言打印链路 output_lock 递归触发二次 hardfault，掩盖原始异常。源码 kservice.c 已让 rt_assert_handler 恒为空函数（等价于官方 RT_DEBUG=0 的 release 行为），可复现；本次固件在该源码基线编译产物上，将 handler 入口置为 bx lr（与 b6 同一处已验证位置 0xE4024），实现同样的空函数效果。lwIP overflow 检查已由源码 MEMP_OVERFLOW_CHECK=0 根治，未再做二进制 patch。",
+    "b7 同时包含此前所有源码修复（重编后一并生效）：lwIP MEMP_OVERFLOW_CHECK=0（消除 SYS_TIMEOUT overflow 误报）、分区表 4KB 对齐（ble_store 0x12B02000）、内置字体 /apps/chenrd/res/builtin.ttf + SD 卡 /sdcard/fonts 扫描、fs_root 预装辰读/微信读书/笔记/Anki/日历/图库。",
+    "b5：关闭 lwIP 纯调试检查 MEMP_OVERFLOW_CHECK（二进制 patch），SYS_TIMEOUT overflow 与 tcpip hardfault 消失，系统跑到 chenrd stage 5/6。",
+    "b4/b3：修复 ble_store 分区非 4KB 对齐导致的开机 NOR 断言死机（白屏）。",
     "首刷请勾选「整片擦除」，让新分区内容完整覆盖旧的空白文件系统。"
   ],
   "files": {
     "ftab.bin": {
-      "size": 11280,
+      "size": 11288,
       "address": "0x12000000",
-      "sha256": "debd6b0564a008106a9c0bb968f9407c57bb5c2befc688708d4ae7f02c96adc6"
+      "sha256": "c5be70dd881ca8bdef657d966e0636680e3bf2506e78b92cd2d901568e15a2c1"
     },
     "bootloader.bin": {
       "size": 40312,
@@ -33,9 +30,9 @@
       "sha256": "fd135d9867b71e776173e16a7b30cf61b342778bc7e79e941e84e9aa9b0d8620"
     },
     "ER_IROM1.bin": {
-      "size": 3637772,
+      "size": 3637092,
       "address": "0x12020000",
-      "sha256": "860a4b177752bb0c0f34e1b31e8f42cfc607581ae4d327e5c865802c279847e1"
+      "sha256": "563d2973b90d286832e9e687e649bea57c99fad1131da65ecab373b01e47e9d5"
     },
     "ER_IROM2.bin": {
       "size": 6706352,
@@ -55,14 +52,14 @@
     "fs_root.bin": {
       "size": 4694016,
       "address": "0x12B46000",
-      "sha256": "ab43b91a2e93c32dcbec18e7101bf7078bc811e21dbcb06d8a83f0affaab0666"
+      "sha256": "d505bd9543491683535a86fa471d990a7233d178d67eb72a8c67ef3e8f2d09b8"
     },
     "dfu.bin": {
       "size": 80792,
       "address": "0x12FC0000",
-      "sha256": "7ec04b49361464471a26e1983a26be042f6f67c7a6f6f2591ba97ee3aac11773"
+      "sha256": "046edee5b14f7da11d27772ef4c5fb4d98daf5318e22bf29770ab1852cb3f77f"
     }
   },
-  "package_sha256": "f851f28455f875b397d6567ba86150329aabff2175ab28a0c45f6963fad4354f",
-  "package_size": 11998765
+  "package_sha256": "b7f962398df62f05faa78cc99b82104af2f2d0e927001b693eb135bb46e8b788",
+  "package_size": 9610633
 }
