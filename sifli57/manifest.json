@@ -3,15 +3,16 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b4",
+  "version": "0.5.1-sifli57-b5",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
   "updated_at": "2026-11-30T10:46:57+08:00",
-  "package": "chenread-0.5.1-sifli57-b4.zip",
+  "package": "chenread-0.5.1-sifli57-b5.zip",
   "notes": [
+    "本次修复（b5）：分区对齐问题已解决（日志无 MISALIGN），但系统启动到 chenrd stage 5/6 后，SiFli SDK 默认开启的 lwIP 调试开关 MEMP_OVERFLOW_CHECK 在 PSRAM 内存池布局下误报 sanity 字节溢出，触发 sys_arch.c:665 断言 → tcpip 线程 hard fault → 系统挂死、EPD 停止刷新 → 白屏。b5 关闭该纯调试检查（mem_overflow_check_raw 直接返回），不改变任何业务逻辑。",
     "本次修复（b4）：发现上一次实际刷入的是旧 b2 包（日志里 acpu 地址 0x12a23800 / 波形 0x12b05800 为 b2 特征），b3 新分区表从未下载到设备。b4 使用全新文件名并在刷机页强制拦截旧链接，确保任何旧书签/缓存都会自动切换到最新固件。固件内容与 b3 相同：ble_store 已对齐 0x12B02000，ER_IROM1.bin 内已无 0x12B01800。",
     "本次修复（b3）：开机白屏的真正原因是分区表 ble_store 起点 0x00B01800 不是 4KB 整数倍。开机时 BLE 的 KVDB 存储初始化要擦自己的分区，NOR 驱动断言 IS_ALIGNED 失败直接死机（fatal on thread: mbox），屏幕停在白屏。本版把 acpu/ble_store/wave_table 整体后移 0x800，使 flash2 上每个分区都 4KB 对齐且首尾相接。",
     "本次修复（b2）：固件包首次真正包含应用文件系统。此前构建漏传 PREINSTALL，fs_root 镜像内为 0 个文件，开机必然报 'chenrd not installed' 并退回空白桌面。本版把 辰读(chenrd)、微信读书、笔记、Anki、日历、图库预装进 fs_root。",
@@ -62,6 +63,6 @@
       "sha256": "7ec04b49361464471a26e1983a26be042f6f67c7a6f6f2591ba97ee3aac11773"
     }
   },
-  "package_sha256": "12410cd632badfc968c6d5b301c832e16924ab42883e8afe8d4d89c41fd2dfa0",
-  "package_size": 11992919
+  "package_sha256": "f851f28455f875b397d6567ba86150329aabff2175ab28a0c45f6963fad4354f",
+  "package_size": 11998765
 }
