@@ -55,7 +55,7 @@
       version.textContent=mf.display_name||mf.version;
       const date=new Date(mf.updated_at);
       if(Number.isFinite(date.getTime())){updated.dateTime=date.toISOString();updated.textContent=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(date).replace(/\//g,'-');}else updated.textContent='暂未提供';
-      const zipURL=new URL(`./sifli57/${mf.package}`,document.baseURI).href;
+      const zipURL=new URL(`./sifli57/${mf.package}?v=${encodeURIComponent(mf.version)}`,document.baseURI).href;
       const flasher=new URL(mf.flasher_url||'./tools/sftool/index.html',document.baseURI);
       flasher.searchParams.set('chip',mf.chip);
       flasher.searchParams.set('flash',(mf.memory||'nor').toLowerCase());

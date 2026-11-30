@@ -67,3 +67,10 @@
   Cache-Control: no-cache
 /metalio-native-stub.js
   Cache-Control: no-cache
+
+/sifli57/manifest.json
+  Cache-Control: no-store
+/sifli57/*.zip
+  Cache-Control: no-store
+/sifli57/*
+  Cache-Control: no-store

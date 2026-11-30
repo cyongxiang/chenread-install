@@ -3,25 +3,28 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b2",
+  "version": "0.5.1-sifli57-b4",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-11-29T18:27:06+08:00",
-  "package": "chenread-0.5.1-sifli57-b2.zip",
+  "updated_at": "2026-11-30T10:46:57+08:00",
+  "package": "chenread-0.5.1-sifli57-b4.zip",
   "notes": [
-    "本次修复：固件包首次真正包含应用文件系统。此前构建漏传 PREINSTALL，fs_root 镜像内为 0 个文件，开机必然报 'chenrd not installed' 并退回空白桌面。本版把 辰读(chenrd)、微信读书、笔记、Anki、日历、图库预装进 fs_root。",
+    "本次修复（b4）：发现上一次实际刷入的是旧 b2 包（日志里 acpu 地址 0x12a23800 / 波形 0x12b05800 为 b2 特征），b3 新分区表从未下载到设备。b4 使用全新文件名并在刷机页强制拦截旧链接，确保任何旧书签/缓存都会自动切换到最新固件。固件内容与 b3 相同：ble_store 已对齐 0x12B02000，ER_IROM1.bin 内已无 0x12B01800。",
+    "本次修复（b3）：开机白屏的真正原因是分区表 ble_store 起点 0x00B01800 不是 4KB 整数倍。开机时 BLE 的 KVDB 存储初始化要擦自己的分区，NOR 驱动断言 IS_ALIGNED 失败直接死机（fatal on thread: mbox），屏幕停在白屏。本版把 acpu/ble_store/wave_table 整体后移 0x800，使 flash2 上每个分区都 4KB 对齐且首尾相接。",
+    "本次修复（b2）：固件包首次真正包含应用文件系统。此前构建漏传 PREINSTALL，fs_root 镜像内为 0 个文件，开机必然报 'chenrd not installed' 并退回空白桌面。本版把 辰读(chenrd)、微信读书、笔记、Anki、日历、图库预装进 fs_root。",
     "fs 分区仅 4.58MB，9 个应用加阅读字体共 6.6MB 装不下；墨读(mreader, 含 MiSans 字体)、书架(books)、音乐(music) 本版暂不预装。",
+    "烧录地址已随分区表变更：acpu 0x12A24000、waveform 0x12B06000，其余不变。",
     "本站烧录器已启用 ROM DFU 直连优先、失败自动退回 DTR 调试帧的双路径兜底；整片擦除超时 90 秒，烧录后自动软复位并抓 12 秒启动日志。",
     "首刷请勾选「整片擦除」，让新分区内容完整覆盖旧的空白文件系统。"
   ],
   "files": {
     "ftab.bin": {
-      "size": 11288,
+      "size": 11280,
       "address": "0x12000000",
-      "sha256": "4642c5b6cf32139b84901b61593195c5f437e1bbdab3088b2347c0968f2f0539"
+      "sha256": "debd6b0564a008106a9c0bb968f9407c57bb5c2befc688708d4ae7f02c96adc6"
     },
     "bootloader.bin": {
       "size": 40312,
@@ -29,9 +32,9 @@
       "sha256": "fd135d9867b71e776173e16a7b30cf61b342778bc7e79e941e84e9aa9b0d8620"
     },
     "ER_IROM1.bin": {
-      "size": 3637780,
+      "size": 3637772,
       "address": "0x12020000",
-      "sha256": "5994ef2758f09ff82598ec50e916ecfb2354c234602ab8b8418b827278d7fe17"
+      "sha256": "860a4b177752bb0c0f34e1b31e8f42cfc607581ae4d327e5c865802c279847e1"
     },
     "ER_IROM2.bin": {
       "size": 6706352,
@@ -40,12 +43,12 @@
     },
     "acpu.bin": {
       "size": 907440,
-      "address": "0x12A23800",
-      "sha256": "62f95d2b53b44adbafd5330dbf4706e5a0a8531b3891253d7b24791ddcb6cd7d"
+      "address": "0x12A24000",
+      "sha256": "cbe3944afcc0eb117efa539c3983c10164063f83addc86b08e9aa57d2cc2081c"
     },
     "epd_waveform.bin": {
       "size": 253544,
-      "address": "0x12B05800",
+      "address": "0x12B06000",
       "sha256": "2aaedd965ebd1092026b3235e2b204aa615ef1d33e1743f01c367cf68657d46d"
     },
     "fs_root.bin": {
@@ -56,9 +59,9 @@
     "dfu.bin": {
       "size": 80792,
       "address": "0x12FC0000",
-      "sha256": "e76a73f0de84e88c8be735c1406eab4ecc0383d23e8094a50030cf8a4ce82217"
+      "sha256": "7ec04b49361464471a26e1983a26be042f6f67c7a6f6f2591ba97ee3aac11773"
     }
   },
-  "package_sha256": "70f4128191fc3817ed25cf36e03af3b7fc58286bf6147ff41986e6b28a6cc8f3",
-  "package_size": 11992923
+  "package_sha256": "12410cd632badfc968c6d5b301c832e16924ab42883e8afe8d4d89c41fd2dfa0",
+  "package_size": 11992919
 }
