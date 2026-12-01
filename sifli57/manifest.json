@@ -3,19 +3,19 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b13",
+  "version": "0.5.1-sifli57-b14",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-01T09:25:38+08:00",
-  "package": "chenread-0.5.1-sifli57-b13.zip",
+  "updated_at": "2026-12-01T21:01:08+08:00",
+  "package": "chenread-0.5.1-sifli57-b14.zip",
   "notes": [
-    "b13（微信读书清单修复版）：修复官方 weread 模块清单错误——weread.so 并未导出 epd_app_background 符号（其网络线程由引擎在 weread_start 时自行启动），但 app.json 却声明 background:true，导致平台加载时 dlsym 失败、直接关闭模块，表现为开机 'app weread: background start failed' 以及点击微信读书提示'应用打开失败'。",
-    "本版仅将 apps/weread/app.json 的 background 改为 false，微信读书的网络同步与划线想法功能不受影响；files.sha256 与 files_sha256 均无需改动，校验链完整。",
-    "b12 的平台范式辰读（书架/微信读书/笔记/Anki 四 tab）、新 chenrd.so 与全部固件本体（ftab/bootloader/ER_IROM1/ER_IROM2/acpu/epd_waveform/dfu）均逐字节保留，唯一变化是 fs_root.bin。",
-    "设备请勾选「整片擦除」后刷入。开机仍直入辰读四 tab；此前打不开的微信读书现在可从桌面或辰读第二个 tab 正常打开。"
+    "b14（新账号重新移植 chenrd 测试版）：基于全新官方基线重新移植 chenread 到思澈 57x。chenrd 采用原微信读书 C++ 引擎 + SiFli HAL + LVGL 受管控件，覆盖登录/扫码、书架、下载、笔记划线、官方进度对比。",
+    "编译侧修复 C++17 兼容、LVGL v9 API、i18n 格式限制、POSIX fd 文件接口、libc/C++ runtime 最小桩、extern C 符号与动态模块白名单校验；chenrd.so 145 个导入符号均可解析。",
+    "全部固件本体（ftab/bootloader/ER_IROM1/ER_IROM2/acpu/epd_waveform/dfu）与 b13 逐字节一致；新旧构建 main.elf sha256 完全一致，符号契约兼容。本版唯一变化是 fs_root.bin。",
+    "本版重点验证：开机能否进入 chenrd、微信读书登录/书架/下载/笔记划线/进度对比、官方 books/notes/anki/mreader/gallery 是否正常。请勾选「整片擦除」后刷入，并把 [BOOT] 日志发回。"
   ],
   "files": {
     "ftab.bin": {
@@ -49,9 +49,9 @@
       "sha256": "2aaedd965ebd1092026b3235e2b204aa615ef1d33e1743f01c367cf68657d46d"
     },
     "fs_root.bin": {
-      "size": 4694016,
+      "size": 4587520,
       "address": "0x12B46000",
-      "sha256": "3f6aa5f410420cf00292b9062ac31b64f8d605f1302b5b398f58624cab7bb892"
+      "sha256": "e0f4440f602356e9963fd727c09ee7ea9a8c8cd79e4f2fd236611b98c319b4c3"
     },
     "dfu.bin": {
       "size": 80792,
@@ -59,6 +59,6 @@
       "sha256": "046edee5b14f7da11d27772ef4c5fb4d98daf5318e22bf29770ab1852cb3f77f"
     }
   },
-  "package_sha256": "a7579bba47bc3c6e6964c4f016bb61e97cae1056cd6cdfc2efdddaade7ebf0f1",
-  "package_size": 10722834
+  "package_sha256": "718308162fbdebbe51ef47b34b8f6c7bd34a7302e897775eef7373549f420772",
+  "package_size": 10552911
 }
