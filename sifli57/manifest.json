@@ -3,19 +3,20 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b8",
+  "version": "0.5.1-sifli57-b10",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-11-30T21:43:11+08:00",
-  "package": "chenread-0.5.1-sifli57-b8.zip",
+  "updated_at": "2026-12-01T08:32:19+08:00",
+  "package": "chenread-0.5.1-sifli57-b10.zip",
   "notes": [
-    "b8（修复空文件系统）：b7 能进桌面但桌面只有「设置 / 无线传输」，日志 app[chenrd] do LOAD failed err_v=-1。根因不在固件代码，而在出厂文件系统镜像：project/SConstruct 组装 fs_root 时只合并 PREINSTALL 应用包，而 build_fw3.ps1 调用 scons 未传 PREINSTALL、project/disk 也不存在，于是每次编译都把 fs_root.bin 重写成只剩 littlefs 超级块的空盘（4,694,016 字节中 4,693,922 为 0xFF）。设备 /apps 为空，动态应用全部消失。b8 用 app-resources 重建完整 fs_root（apps/anki、books、chenrd、gallery、notes、weread），并加发布前校验，空镜像直接拒绝打包。",
-    "b8 保留 b7 的 assert 根治：kservice.c 中 rt_assert_handler 恒为空函数（等价官方 RT_DEBUG=0），handler 入口 0xE4024 = bx lr，消除 output_lock 断言递归导致的二次 hardfault。",
-    "b8 同时包含此前所有修复：分区表 4KB 对齐（ble_store 0x12B02000）、lwIP MEMP_OVERFLOW_CHECK=0、内置字体 /apps/chenrd/res/builtin.ttf + SD 卡 /sdcard/fonts 扫描。ER_IROM1/ER_IROM2 与 b7 相同；acpu.bin 沿用 b5 已实机验证版本。",
-    "当前设备上是空文件系统，请勾选「整片擦除」刷 b8，让完整 fs_root 覆盖写入。"
+    "b10（官方模块验证版）：放弃 chenrd 私有显示栈路线。此前 b7/b8/b9 的 chenrd 自带 epdiy 波形栈、自己写帧缓冲并 draw_rect 直推 LCD、malloc/free 全局宏替换，与官方平台设计正面对抗，导致反复白屏与 hardfault（tcpip 线程、lwIP 超时节点被写坏），刷十几次均不成功。",
+    "b10 只预装官方平台现成模块：books（书架，txt/md/markdown/epub/mobi）、weread（微信读书划线想法）、notes（笔记）、anki（Anki 记忆卡）、mreader（辰读阅读 v2）、gallery（图库）。这些 .so 均由官方按平台规范编译，已在 57x 上验证。",
+    "关键事实：官方 weread/core/weread_notes.cpp 与 chenrd 的同名文件 MD5 完全一致（划线想法功能同源）；官方 anki/core/fsrs.c 与 chenrd 的 fsrs.c MD5 完全一致。四大核心功能并无缺失，只是 chenrd 用了错误的显示栈接线方式。",
+    "固件本体（ftab/bootloader/ER_IROM1/ER_IROM2/acpu/epd_waveform/dfu）逐字节取自 b8 已验证版本，仅 fs_root.bin 换成官方模块镜像。ER_IROM1 不含 b9 的未验证补丁。设备请勾选「整片擦除」后刷入。",
+    "本版用于真机验证官方模块能否正常显示四大功能；验证通过后再做四 tab 界面定制。"
   ],
   "files": {
     "ftab.bin": {
@@ -51,7 +52,7 @@
     "fs_root.bin": {
       "size": 4694016,
       "address": "0x12B46000",
-      "sha256": "1fa3172206f8e41d64c01c1f983c6fedb517b8044e3ac2b897b0f711a26bcdde"
+      "sha256": "a3989747ae3521d783f5250265327fcef20c45c411b5c0ea21f63d00663020a7"
     },
     "dfu.bin": {
       "size": 80792,
@@ -59,6 +60,6 @@
       "sha256": "046edee5b14f7da11d27772ef4c5fb4d98daf5318e22bf29770ab1852cb3f77f"
     }
   },
-  "package_sha256": "4ee6b2c660a6cc912769fcdd7989549e8ba600188451887fd99991c79ad89670",
-  "package_size": 12278987
+  "package_sha256": "9ec9366a0507145034c7d71673b2123851a613745227626e7a3d46d1d66b85f6",
+  "package_size": 10408196
 }
