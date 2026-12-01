@@ -3,19 +3,19 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b14",
+  "version": "0.5.1-sifli57-b15",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-01T21:01:08+08:00",
-  "package": "chenread-0.5.1-sifli57-b14.zip",
+  "updated_at": "2026-12-01T21:50:29+08:00",
+  "package": "chenread-0.5.1-sifli57-b15.zip",
   "notes": [
-    "b14（新账号重新移植 chenrd 测试版）：基于全新官方基线重新移植 chenread 到思澈 57x。chenrd 采用原微信读书 C++ 引擎 + SiFli HAL + LVGL 受管控件，覆盖登录/扫码、书架、下载、笔记划线、官方进度对比。",
-    "编译侧修复 C++17 兼容、LVGL v9 API、i18n 格式限制、POSIX fd 文件接口、libc/C++ runtime 最小桩、extern C 符号与动态模块白名单校验；chenrd.so 145 个导入符号均可解析。",
-    "全部固件本体（ftab/bootloader/ER_IROM1/ER_IROM2/acpu/epd_waveform/dfu）与 b13 逐字节一致；新旧构建 main.elf sha256 完全一致，符号契约兼容。本版唯一变化是 fs_root.bin。",
-    "本版重点验证：开机能否进入 chenrd、微信读书登录/书架/下载/笔记划线/进度对比、官方 books/notes/anki/mreader/gallery 是否正常。请勾选「整片擦除」后刷入，并把 [BOOT] 日志发回。"
+    "b15（微信读书专项）：修复打开微信读书死机——根因是 chenrd 启动时把「TF 卡文件系统尚未挂载」当致命错误直接启动失败卡死整机，现改为非致命警告，无卡也能进界面。",
+    "范围收敛：按开发计划第一步只保留微信读书子系统（辰读：登录/扫码、书架、下载、笔记划线、官方进度对比）与官方书架 books（点开已下载 epub 的阅读后端）；移除 anki、mreader、notes、gallery 及旧 weread 演示（旧「微信读书」图标此前报“应用打开失败”即它）。",
+    "固件本体（ftab/bootloader/ER_IROM1/ER_IROM2/acpu/epd_waveform/dfu）与 b13/b14 逐字节一致，仅 fs_root.bin 变化；chenrd.so 145 个导入符号全部解析通过。",
+    "验证要点：1) 开机能否进入辰读（不再死机）；2) 登录/书架/下载/笔记/进度；3) 点开已下载的书能否用书架正常阅读。请勾选「全片擦除」刷入，把 [BOOT] 日志发回。"
   ],
   "files": {
     "ftab.bin": {
@@ -51,7 +51,7 @@
     "fs_root.bin": {
       "size": 4587520,
       "address": "0x12B46000",
-      "sha256": "e0f4440f602356e9963fd727c09ee7ea9a8c8cd79e4f2fd236611b98c319b4c3"
+      "sha256": "03d392ca0bff67105b40f57df646e8d81200bb9e68d82256d2ae5416c7ad0fe7"
     },
     "dfu.bin": {
       "size": 80792,
@@ -59,6 +59,6 @@
       "sha256": "046edee5b14f7da11d27772ef4c5fb4d98daf5318e22bf29770ab1852cb3f77f"
     }
   },
-  "package_sha256": "718308162fbdebbe51ef47b34b8f6c7bd34a7302e897775eef7373549f420772",
-  "package_size": 10552911
+  "package_sha256": "b0ddd7d1bcd55bb8b85aeae4816ebabe18ed4562d4d52082292e1d850259c995",
+  "package_size": 10078094
 }
