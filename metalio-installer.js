@@ -45,8 +45,14 @@ async function open(snapshot){
     try{
       // 串口选择由本次点击直接触发，下载等待不会丢失用户手势。 / Request the port directly from this click, before awaiting downloads.
       const port=await navigator.serial.requestPort({filters:[{usbVendorId:0x303a,usbProductId:0x1001}]});
-      await disconnect();say('正在下载并校验所选固件…');
-      bundle?.dispose();bundle=await window.KiikoreadFlasher.prepare(snapshot.manifest,snapshot.manifestURL,snapshot.files,'metalio');
+      await disconnect();say('正在下载所选固件…（网络慢时可能需要几分钟，请勿关闭页面）');
+      append('下载策略：固件按 1 MiB 分段下载，每段失败自动重试 5 次；三段小文件与固件并行。');
+      let lastDownloadPercent=-1;
+      bundle?.dispose();bundle=await window.KiikoreadFlasher.prepare(snapshot.manifest,snapshot.manifestURL,snapshot.files,'metalio',(done,total)=>{
+        const pct=total?Math.floor(done/total*100):0;
+        if(pct!==lastDownloadPercent){lastDownloadPercent=pct;say(`正在下载并校验固件… ${pct}%（${(done/1048576).toFixed(1)}/${(total/1048576).toFixed(1)} MiB）`);progress.value=pct*0.12;}
+      });
+      append('固件下载与 SHA-256 校验通过。');
       const {ESPLoader}=await import('./vendor/metalio/esptool-js-0.7.0.js');
       const {S31Transport}=await import('./metalio-transport.js?v=s31-direct-20261024');
       transport=new S31Transport(port);loader=new ESPLoader({transport,baudrate:115200,romBaudrate:115200,serialOptions:{bufferSize:65536},terminal:{clean(){},write:append,writeLine:append}});

@@ -25,7 +25,36 @@
     const field=offset=>{const raw=bytes.slice(offset,offset+32);if(!raw.includes(0))throw Error('固件标识损坏。');return new TextDecoder().decode(raw).split('\0')[0];};
     if(field(80)!==model.project)throw Error('固件项目与所选设备不同，已停止安装。');return field(48);
   }
-  async function prepare(manifest,manifestURL,archiveFiles,device='pico'){
+  // 中文：带实时进度与自动重试的可靠下载。按「空闲超时」判定中断——慢但持续的网络不会被误杀。
+  // English: reliable download with live progress and retries; only a long idle gap counts as a stall.
+  async function downloadBytes(url,size,onProgress){
+    const IDLE_MS=30000;
+    let lastError;
+    for(let attempt=1;attempt<=4;attempt++){
+      try{
+        const response=await fetch(url,{cache:'no-store'});
+        if(!response.ok)throw Error(`文件下载失败（${response.status}）`);
+        const reader=response.body?.getReader();
+        if(!reader){const data=new Uint8Array(await response.arrayBuffer());if(onProgress)onProgress(data.length,size,false);if(data.length!==size)throw Error(`文件大小不符（${data.length}/${size} 字节）`);return data;}
+        const chunks=[];let received=0;
+        for(;;){
+          let timer;
+          const idle=new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('下载停滞超过 30 秒')),IDLE_MS);});
+          let result;
+          try{result=await Promise.race([reader.read(),idle]);}
+          finally{clearTimeout(timer);}
+          if(result.done)break;
+          chunks.push(result.value);received+=result.value.length;
+          if(onProgress)onProgress(received,size,false);
+        }
+        const data=new Uint8Array(received);let off=0;for(const c of chunks){data.set(c,off);off+=c.length;}
+        if(received!==size)throw Error(`文件大小不符（${received}/${size} 字节），可能传输被截断。`);
+        return data;
+      }catch(error){lastError=error;if(attempt<4)await new Promise(resolve=>setTimeout(resolve,600*attempt));}
+    }
+    throw Error(`下载中断：${lastError?.message||'未知错误'}。请检查网络后重试。`);
+  }
+  async function prepare(manifest,manifestURL,archiveFiles,device='pico',onProgress=()=>{}){
     const model=validate(manifest,device), snapshot=JSON.parse(JSON.stringify(manifest));
     const urls=[],verified=[];let disposed=false;
     const dispose=()=>{if(disposed)return;disposed=true;urls.forEach(url=>URL.revokeObjectURL(url));};
@@ -39,9 +68,11 @@
         if(url.origin!==new URL(manifestURL).origin||!['https:','http:'].includes(url.protocol))throw Error('刷机文件来源与所选清单不一致。');
         url.searchParams.set('sha256',info.sha256);return {part,name,info,url:url.href};
       });
+      const totalBytes=requests.reduce((sum,r)=>sum+r.info.size,0);
+      const loaded={};requests.forEach(r=>{loaded[r.name]=0;});
+      const report=()=>{const done=Object.values(loaded).reduce((a,b)=>a+b,0);onProgress(done,totalBytes);};
       const results=await Promise.allSettled(requests.map(async({part,name,info,url})=>{
-        const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error(`文件下载失败（${response.status}），尚未写入设备。`);
-        const data=new Uint8Array(await response.arrayBuffer());
+        const data=await downloadBytes(url,info.size,(done)=>{loaded[name]=done;report();});
         if(data.length!==info.size||await digest(data)!==info.sha256)throw Error(`${name} 校验失败，已停止安装。`);
         if(name==='firmware.bin'&&appVersion(data,model)!==manifest.version)throw Error('固件内部版本与所选版本不一致。');
         if(name==='bootloader.bin'&&(data[0]!==0xe9||new DataView(data.buffer).getUint16(12,true)!==model.chip))throw Error('引导程序芯片不匹配。');
