@@ -3,20 +3,19 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b12",
+  "version": "0.5.1-sifli57-b13",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-01T09:06:29+08:00",
-  "package": "chenread-0.5.1-sifli57-b12.zip",
+  "updated_at": "2026-12-01T09:25:38+08:00",
+  "package": "chenread-0.5.1-sifli57-b13.zip",
   "notes": [
-    "b12（ChenRead 平台范式整体移植版）：chenrd 从私有显示栈（epdiy 波形栈 + draw_rect 直推 LCD + malloc 全局替换）整体重写为官方平台范式。这是导致此前反复白屏/hardfault、刷十几次不成功的根本原因，本版彻底放弃该路线。",
-    "新 chenrd 采用与官方 mreader 完全一致的范式：EPD_APP_DEFINE + gui_app_regist_msg_handler_ext；UI 全用 epd_app_*/LVGL 受管控件；排版 book_layout 渲染进 8bpp 帧再转 RGB565 由平台原生刷新呈现；不再自己碰 LCD/波形。",
-    "新 so 仅 104KB（旧版 2.48MB），77 个导入符号全部在固件 RTM 表解析，无任何 draw_rect/LCD/epdiy 直推符号。app id 保持 chenrd，匹配固件开机直入与字体路径。",
-    "桌面四 tab：书架（内置阅读，支持 TXT/MD）、微信读书、笔记、Anki。后三个通过平台 ui_navigation_run 跳转官方模块，这些官方模块已在 b10 真机验证可正常打开。",
-    "固件本体（ftab/bootloader/ER_IROM1/ER_IROM2/acpu/epd_waveform/dfu）与 b8/b10 逐字节一致，仅 fs_root.bin 换成含新 chenrd 的镜像。设备请勾选「整片擦除」后刷入。开机将直入辰读四 tab。"
+    "b13（微信读书清单修复版）：修复官方 weread 模块清单错误——weread.so 并未导出 epd_app_background 符号（其网络线程由引擎在 weread_start 时自行启动），但 app.json 却声明 background:true，导致平台加载时 dlsym 失败、直接关闭模块，表现为开机 'app weread: background start failed' 以及点击微信读书提示'应用打开失败'。",
+    "本版仅将 apps/weread/app.json 的 background 改为 false，微信读书的网络同步与划线想法功能不受影响；files.sha256 与 files_sha256 均无需改动，校验链完整。",
+    "b12 的平台范式辰读（书架/微信读书/笔记/Anki 四 tab）、新 chenrd.so 与全部固件本体（ftab/bootloader/ER_IROM1/ER_IROM2/acpu/epd_waveform/dfu）均逐字节保留，唯一变化是 fs_root.bin。",
+    "设备请勾选「整片擦除」后刷入。开机仍直入辰读四 tab；此前打不开的微信读书现在可从桌面或辰读第二个 tab 正常打开。"
   ],
   "files": {
     "ftab.bin": {
@@ -52,7 +51,7 @@
     "fs_root.bin": {
       "size": 4694016,
       "address": "0x12B46000",
-      "sha256": "f9107a8325a3a5dfeeafa8c58cc102a10e1d1b2f476630ee2111ffd69850ea21"
+      "sha256": "3f6aa5f410420cf00292b9062ac31b64f8d605f1302b5b398f58624cab7bb892"
     },
     "dfu.bin": {
       "size": 80792,
@@ -60,6 +59,6 @@
       "sha256": "046edee5b14f7da11d27772ef4c5fb4d98daf5318e22bf29770ab1852cb3f77f"
     }
   },
-  "package_sha256": "7d2325f4fd31dfc88bacad2071c03ff79e207b68f3cecf0efd4e5acd73c09c77",
+  "package_sha256": "a7579bba47bc3c6e6964c4f016bb61e97cae1056cd6cdfc2efdddaade7ebf0f1",
   "package_size": 10722834
 }
