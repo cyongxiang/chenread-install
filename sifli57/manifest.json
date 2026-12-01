@@ -3,20 +3,20 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b10",
+  "version": "0.5.1-sifli57-b12",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-01T08:32:19+08:00",
-  "package": "chenread-0.5.1-sifli57-b10.zip",
+  "updated_at": "2026-12-01T09:06:29+08:00",
+  "package": "chenread-0.5.1-sifli57-b12.zip",
   "notes": [
-    "b10（官方模块验证版）：放弃 chenrd 私有显示栈路线。此前 b7/b8/b9 的 chenrd 自带 epdiy 波形栈、自己写帧缓冲并 draw_rect 直推 LCD、malloc/free 全局宏替换，与官方平台设计正面对抗，导致反复白屏与 hardfault（tcpip 线程、lwIP 超时节点被写坏），刷十几次均不成功。",
-    "b10 只预装官方平台现成模块：books（书架，txt/md/markdown/epub/mobi）、weread（微信读书划线想法）、notes（笔记）、anki（Anki 记忆卡）、mreader（辰读阅读 v2）、gallery（图库）。这些 .so 均由官方按平台规范编译，已在 57x 上验证。",
-    "关键事实：官方 weread/core/weread_notes.cpp 与 chenrd 的同名文件 MD5 完全一致（划线想法功能同源）；官方 anki/core/fsrs.c 与 chenrd 的 fsrs.c MD5 完全一致。四大核心功能并无缺失，只是 chenrd 用了错误的显示栈接线方式。",
-    "固件本体（ftab/bootloader/ER_IROM1/ER_IROM2/acpu/epd_waveform/dfu）逐字节取自 b8 已验证版本，仅 fs_root.bin 换成官方模块镜像。ER_IROM1 不含 b9 的未验证补丁。设备请勾选「整片擦除」后刷入。",
-    "本版用于真机验证官方模块能否正常显示四大功能；验证通过后再做四 tab 界面定制。"
+    "b12（ChenRead 平台范式整体移植版）：chenrd 从私有显示栈（epdiy 波形栈 + draw_rect 直推 LCD + malloc 全局替换）整体重写为官方平台范式。这是导致此前反复白屏/hardfault、刷十几次不成功的根本原因，本版彻底放弃该路线。",
+    "新 chenrd 采用与官方 mreader 完全一致的范式：EPD_APP_DEFINE + gui_app_regist_msg_handler_ext；UI 全用 epd_app_*/LVGL 受管控件；排版 book_layout 渲染进 8bpp 帧再转 RGB565 由平台原生刷新呈现；不再自己碰 LCD/波形。",
+    "新 so 仅 104KB（旧版 2.48MB），77 个导入符号全部在固件 RTM 表解析，无任何 draw_rect/LCD/epdiy 直推符号。app id 保持 chenrd，匹配固件开机直入与字体路径。",
+    "桌面四 tab：书架（内置阅读，支持 TXT/MD）、微信读书、笔记、Anki。后三个通过平台 ui_navigation_run 跳转官方模块，这些官方模块已在 b10 真机验证可正常打开。",
+    "固件本体（ftab/bootloader/ER_IROM1/ER_IROM2/acpu/epd_waveform/dfu）与 b8/b10 逐字节一致，仅 fs_root.bin 换成含新 chenrd 的镜像。设备请勾选「整片擦除」后刷入。开机将直入辰读四 tab。"
   ],
   "files": {
     "ftab.bin": {
@@ -52,7 +52,7 @@
     "fs_root.bin": {
       "size": 4694016,
       "address": "0x12B46000",
-      "sha256": "a3989747ae3521d783f5250265327fcef20c45c411b5c0ea21f63d00663020a7"
+      "sha256": "f9107a8325a3a5dfeeafa8c58cc102a10e1d1b2f476630ee2111ffd69850ea21"
     },
     "dfu.bin": {
       "size": 80792,
@@ -60,6 +60,6 @@
       "sha256": "046edee5b14f7da11d27772ef4c5fb4d98daf5318e22bf29770ab1852cb3f77f"
     }
   },
-  "package_sha256": "9ec9366a0507145034c7d71673b2123851a613745227626e7a3d46d1d66b85f6",
-  "package_size": 10408196
+  "package_sha256": "7d2325f4fd31dfc88bacad2071c03ff79e207b68f3cecf0efd4e5acd73c09c77",
+  "package_size": 10722834
 }
