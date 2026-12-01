@@ -3,62 +3,62 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b15",
+  "version": "0.5.1-sifli57-b16",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-01T21:50:29+08:00",
-  "package": "chenread-0.5.1-sifli57-b15.zip",
+  "updated_at": "2026-12-01T23:43:01.073058+08:00",
+  "package": "chenread-0.5.1-sifli57-b16.zip",
   "notes": [
-    "b15（微信读书专项）：修复打开微信读书死机——根因是 chenrd 启动时把「TF 卡文件系统尚未挂载」当致命错误直接启动失败卡死整机，现改为非致命警告，无卡也能进界面。",
-    "范围收敛：按开发计划第一步只保留微信读书子系统（辰读：登录/扫码、书架、下载、笔记划线、官方进度对比）与官方书架 books（点开已下载 epub 的阅读后端）；移除 anki、mreader、notes、gallery 及旧 weread 演示（旧「微信读书」图标此前报“应用打开失败”即它）。",
-    "固件本体（ftab/bootloader/ER_IROM1/ER_IROM2/acpu/epd_waveform/dfu）与 b13/b14 逐字节一致，仅 fs_root.bin 变化；chenrd.so 145 个导入符号全部解析通过。",
-    "验证要点：1) 开机能否进入辰读（不再死机）；2) 登录/书架/下载/笔记/进度；3) 点开已下载的书能否用书架正常阅读。请勾选「全片擦除」刷入，把 [BOOT] 日志发回。"
+    "b16（官方固件重基线）：正式以官方 57x 一键刷机包（platform 0765bdf9 / SDK bc1c1730）为固件基座，替换此前自编译的旧基线。",
+    "修复按钮文字截断（扫../同../划../对..）：layout() 时同步 label 宽度跟随按钮宽度，不再被 84px 定宽 + LONG_DOT 截断。",
+    "修复扫码登录不可用：网络未就绪时在提示栏显示「请先在系统设置中配置 WiFi」，不再干等 20 秒超时；联网后正常走扫码登录流程。",
+    "chenrd.so 新增本地 _impure_ptr/__sf 桩，消除对固件 RTM 导出 newlib 内部符号的依赖（官方模块均不导入此类符号）。",
+    "分区地址与官方一致：fs_root@0x12b60000、ER_IROM2@0x123c0000、acpu@0x12a26000、wave_table@0x12b20000。",
+    "验证要点：1) 按钮文字是否完整显示；2) 未联网时点扫码登录是否提示配置 WiFi；3) 联网后扫码登录书架是否正常。请勾选「全片擦除」刷入。"
   ],
   "files": {
     "ftab.bin": {
       "size": 11288,
       "address": "0x12000000",
-      "sha256": "c5be70dd881ca8bdef657d966e0636680e3bf2506e78b92cd2d901568e15a2c1"
+      "sha256": "18026c28da972c3259cb6108289fb481ead911079cef8d68f48abdf147ad2949"
     },
     "bootloader.bin": {
-      "size": 40312,
+      "size": 40336,
       "address": "0x12010000",
-      "sha256": "fd135d9867b71e776173e16a7b30cf61b342778bc7e79e941e84e9aa9b0d8620"
+      "sha256": "2f179880fec21a783aa5907edfa45106fc46e788df7a6c8fe9a8d0192a8dd6a1"
     },
     "ER_IROM1.bin": {
-      "size": 3637092,
+      "size": 3669808,
       "address": "0x12020000",
-      "sha256": "563d2973b90d286832e9e687e649bea57c99fad1131da65ecab373b01e47e9d5"
+      "sha256": "dc8c093cabaf0d31e8acb672b0b37173c182baf67cebfb7dabbd041b472c849a"
     },
     "ER_IROM2.bin": {
-      "size": 6706352,
-      "address": "0x123BD800",
-      "sha256": "f6207a7a384e3975862491805bfef2af2a4555f01d2a1ce79b98aa073ea00812"
+      "size": 6663392,
+      "address": "0x123c0000",
+      "sha256": "b67608da1fb7d42e931a56d46aedb12d357ef356ae440d299508ee10a9481d0b"
     },
     "acpu.bin": {
-      "size": 907440,
-      "address": "0x12A24000",
-      "sha256": "cbe3944afcc0eb117efa539c3983c10164063f83addc86b08e9aa57d2cc2081c"
+      "size": 918592,
+      "address": "0x12a26000",
+      "sha256": "3803b40586031add481be9fca649cc1afc91faa4158fa4301042b33caf6a7fc6"
     },
-    "epd_waveform.bin": {
-      "size": 253544,
-      "address": "0x12B06000",
-      "sha256": "2aaedd965ebd1092026b3235e2b204aa615ef1d33e1743f01c367cf68657d46d"
+    "dfu.bin": {
+      "size": 80784,
+      "address": "0x12fc0000",
+      "sha256": "0e4cdb77f1bf0a5397b1d0deaa02b27a30fd1cfaf14bc82898ad952d12749b1a"
     },
     "fs_root.bin": {
       "size": 4587520,
-      "address": "0x12B46000",
-      "sha256": "03d392ca0bff67105b40f57df646e8d81200bb9e68d82256d2ae5416c7ad0fe7"
+      "address": "0x12b60000",
+      "sha256": "d6f07943a46a8e39f47a232aaff2038e96ddc636e8f75c25a26bde93849fd22a"
     },
-    "dfu.bin": {
-      "size": 80792,
-      "address": "0x12FC0000",
-      "sha256": "046edee5b14f7da11d27772ef4c5fb4d98daf5318e22bf29770ab1852cb3f77f"
+    "epd_waveform.bin": {
+      "size": 253544,
+      "address": "0x12b20000",
+      "sha256": "2aaedd965ebd1092026b3235e2b204aa615ef1d33e1743f01c367cf68657d46d"
     }
-  },
-  "package_sha256": "b0ddd7d1bcd55bb8b85aeae4816ebabe18ed4562d4d52082292e1d850259c995",
-  "package_size": 10078094
+  }
 }
