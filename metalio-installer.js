@@ -46,7 +46,7 @@ async function open(snapshot){
       // 串口选择由本次点击直接触发，下载等待不会丢失用户手势。 / Request the port directly from this click, before awaiting downloads.
       const port=await navigator.serial.requestPort({filters:[{usbVendorId:0x303a,usbProductId:0x1001}]});
       await disconnect();say('正在下载所选固件…（网络慢时可能需要几分钟，请勿关闭页面）');
-      append('下载策略：固件按 1 MiB 分段下载，每段失败自动重试 5 次；三段小文件与固件并行。');
+      append('下载策略：固件实时显示进度，传输中断或停滞自动重试（最多 4 次）；三段小文件与固件并行。');
       let lastDownloadPercent=-1;
       bundle?.dispose();bundle=await window.KiikoreadFlasher.prepare(snapshot.manifest,snapshot.manifestURL,snapshot.files,'metalio',(done,total)=>{
         const pct=total?Math.floor(done/total*100):0;
