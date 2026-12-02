@@ -3,20 +3,19 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b23",
+  "version": "0.5.1-sifli57-b24",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-02T15:47:16.080041+08:00",
-  "package": "chenread-0.5.1-sifli57-b23.zip",
+  "updated_at": "2026-12-02T16:40:06.289279+08:00",
+  "package": "chenread-0.5.1-sifli57-b24.zip",
   "notes": [
-    "b23（下载到 TF 卡真因修复）：全链路精读原版 0.5.1 代码后定位——移植时照抄的 `errno != ENOENT` 判断在思澈 RT-Thread 上必然误判：RT-Thread 的 stat/mkdir 失败经 rt_set_errno 写入的是负数错误码，而 libc 的 ENOENT/EEXIST 宏是正数，符号不一致导致 mkdir 根本不执行，下载建子目录直接报「存储失败」。",
-    "修复：改为「stat 不存在就 mkdir、再用 stat 复查」的语义等价写法，不比较 errno 数值。同一隐患在写探针里也一并修掉。",
-    "存储布局回归原版：书籍 /sdcard/books/<书名>.epub、缓存与划线想法 /sdcard/.chenrd/weread/（含 notes/<书号>/），都在 TF 卡；只有 TF 卡确实不可写才回退机身。 books 目录名与原版一致。",
-    "顺带把错误文案的 errno 前置、路径缩写，屏幕再窄也能看到真实错误码。",
-    "验证要点：1) 登录后书架正常；2) 点「下载到 TF 卡」能建目录、下载并生成 EPUB；3) 拉取划线想法能在 TF 卡生成 notes 缓存；4) 打开已下载书籍可用官方 books 后端阅读。请勾选「全片擦除」刷入。"
+    "b24（整体移植阅读系统）：把 chenread 0.5.1 原版排版引擎（book_layout + EPUB/html_text 解析）完整移植进微信读书模块，已下载的书籍改为辰读自绘阅读页打开：自有字体度量、分页折行、灰度画布渲染，并在正文上叠加微信读书划线虚线（3px 实线+3px 间隔），点击划线位置可定位。",
+    "虚线定位复用微信读书已缓存的划线数据（weread_notes_for_each_highlight），与服务器拉取的「划线想法」链路共用同一份 TF 卡缓存；阅读页提供上一页/下一页/返回按钮。",
+    "若阅读页打开失败会自动退回官方 books 阅读器，保证书总能读。172 个模块导入符号全部通过真机固件符号表验证。",
+    "验证要点：1) 书架点已下载书籍进入阅读页；2) 正文正常排版显示中文；3) 有划线想法的书能看到句子下方虚线；4) 上下翻页与返回正常。请勾选「全片擦除」刷入。"
   ],
   "files": {
     "ftab.bin": {
@@ -52,7 +51,7 @@
     "fs_root.bin": {
       "size": 4587520,
       "address": "0x12b60000",
-      "sha256": "30fb25b8aba0d39691bcaa5f698a6121b1835147e18688aaf57aae5f86a90307"
+      "sha256": "4225efd3ddc2251fc3f39b5831dda846cd04b161a40d7bdaae515e54f141e4c5"
     },
     "epd_waveform.bin": {
       "size": 253544,
