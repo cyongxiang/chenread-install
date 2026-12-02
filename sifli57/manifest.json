@@ -3,19 +3,20 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b22",
+  "version": "0.5.1-sifli57-b23",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-02T15:27:06.877170+08:00",
-  "package": "chenread-0.5.1-sifli57-b22.zip",
+  "updated_at": "2026-12-02T15:47:16.080041+08:00",
+  "package": "chenread-0.5.1-sifli57-b23.zip",
   "notes": [
-    "b22（下载到 TF 卡修复）：修复点「下载到 TF 卡」报「存储失败（mkdir /sdcard/.chenrd/werea…）」。真因是内部状态缓存与书籍共用 TF 卡根，下载要在缓存根下频繁建子目录，卡满/只读/休眠时 mkdir 失败即误报存储错误。",
-    "内部状态（会话/书架索引/章节缓存）改为固定放机身存储，书籍本体仍按用户意图放 TF 卡；TF 卡探针升级为「真建子目录+写文件」，卡满或只读时自动把书籍落到机身。",
-    "错误文案去掉误导性的「请检查 TF 卡」，改为直接显示真实失败点（错误码在前，如 err=28 mkdir …/weread/<书号>），屏幕再窄也能看到关键错误码。",
-    "验证要点：1) 扫码登录书架正常；2) 点「下载到 TF 卡」能开始下载并生成 EPUB；3) 下载完可打开阅读；4) 若 TF 卡不可用，按钮会显示「下载到机身」并能正常下载。请勾选「全片擦除」刷入。"
+    "b23（下载到 TF 卡真因修复）：全链路精读原版 0.5.1 代码后定位——移植时照抄的 `errno != ENOENT` 判断在思澈 RT-Thread 上必然误判：RT-Thread 的 stat/mkdir 失败经 rt_set_errno 写入的是负数错误码，而 libc 的 ENOENT/EEXIST 宏是正数，符号不一致导致 mkdir 根本不执行，下载建子目录直接报「存储失败」。",
+    "修复：改为「stat 不存在就 mkdir、再用 stat 复查」的语义等价写法，不比较 errno 数值。同一隐患在写探针里也一并修掉。",
+    "存储布局回归原版：书籍 /sdcard/books/<书名>.epub、缓存与划线想法 /sdcard/.chenrd/weread/（含 notes/<书号>/），都在 TF 卡；只有 TF 卡确实不可写才回退机身。 books 目录名与原版一致。",
+    "顺带把错误文案的 errno 前置、路径缩写，屏幕再窄也能看到真实错误码。",
+    "验证要点：1) 登录后书架正常；2) 点「下载到 TF 卡」能建目录、下载并生成 EPUB；3) 拉取划线想法能在 TF 卡生成 notes 缓存；4) 打开已下载书籍可用官方 books 后端阅读。请勾选「全片擦除」刷入。"
   ],
   "files": {
     "ftab.bin": {
@@ -51,7 +52,7 @@
     "fs_root.bin": {
       "size": 4587520,
       "address": "0x12b60000",
-      "sha256": "8ac9d1c3372370f9b0a0bf710a2fa453368ae5ba43f93af9e2c7d36c5f86c113"
+      "sha256": "30fb25b8aba0d39691bcaa5f698a6121b1835147e18688aaf57aae5f86a90307"
     },
     "epd_waveform.bin": {
       "size": 253544,
