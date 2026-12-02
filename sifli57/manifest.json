@@ -3,19 +3,19 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b24",
+  "version": "0.5.1-sifli57-b25",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-02T16:40:06.289279+08:00",
-  "package": "chenread-0.5.1-sifli57-b24.zip",
+  "updated_at": "2026-12-02T17:49:58+08:00",
+  "package": "chenread-0.5.1-sifli57-b25.zip",
   "notes": [
-    "b24（整体移植阅读系统）：把 chenread 0.5.1 原版排版引擎（book_layout + EPUB/html_text 解析）完整移植进微信读书模块，已下载的书籍改为辰读自绘阅读页打开：自有字体度量、分页折行、灰度画布渲染，并在正文上叠加微信读书划线虚线（3px 实线+3px 间隔），点击划线位置可定位。",
-    "虚线定位复用微信读书已缓存的划线数据（weread_notes_for_each_highlight），与服务器拉取的「划线想法」链路共用同一份 TF 卡缓存；阅读页提供上一页/下一页/返回按钮。",
-    "若阅读页打开失败会自动退回官方 books 阅读器，保证书总能读。172 个模块导入符号全部通过真机固件符号表验证。",
-    "验证要点：1) 书架点已下载书籍进入阅读页；2) 正文正常排版显示中文；3) 有划线想法的书能看到句子下方虚线；4) 上下翻页与返回正常。请勾选「全片擦除」刷入。"
+    "b25（修复返回桌面后打不开 + 网络错误可诊断）：修复退出重进时因 TF 卡探针翻转导致 weread_configure 返回 false、app_main -1 弹「应用打开失败」的问题；旧 worker 收尾期间一律沿用已生效存储根并允许启动。",
+    "UI 显示的服务层存储根与实际写入位置保持一致（按钮不会再出现「下载到机身」却写 TF 卡）。",
+    "网络错误不再只显示笼统文案：错误码 2 会显示传输层真实阶段（dns / tls-verify / timeout / first-data-timeout / route-not-ready 等）与 detail/verify，便于定位「网络在线但下载失败」的真正原因。",
+    "固件本体与 b24 逐字节一致，仅替换 fs_root.bin。请勾选「全片擦除」刷入；若下载仍失败，请把界面上「网络错误：...」这一行文字发回。"
   ],
   "files": {
     "ftab.bin": {
@@ -51,12 +51,14 @@
     "fs_root.bin": {
       "size": 4587520,
       "address": "0x12b60000",
-      "sha256": "4225efd3ddc2251fc3f39b5831dda846cd04b161a40d7bdaae515e54f141e4c5"
+      "sha256": "1f4ece6fbc04617d74d1e1913d9c6f99ae51c26c738a16370649ccbb173a43ae"
     },
     "epd_waveform.bin": {
       "size": 253544,
       "address": "0x12b20000",
       "sha256": "2aaedd965ebd1092026b3235e2b204aa615ef1d33e1743f01c367cf68657d46d"
     }
-  }
+  },
+  "package_sha256": "53799696dd3bf1bc642b485935d27e93be1cc06dbf43762971981fefbc3753a2",
+  "package_size": 15088181
 }
