@@ -3,15 +3,16 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b34",
+  "version": "0.5.1-sifli57-b35",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-03T16:00:30+08:00",
-  "package": "chenread-0.5.1-sifli57-b34.zip",
+  "updated_at": "2026-12-03T17:56:13+08:00",
+  "package": "chenread-0.5.1-sifli57-b35.zip",
   "notes": [
+    "诊断版（非修复）：根据首份真机 diag.log，拉取划线每次都停在 readReviews POST 请求。本版在 HTTP 请求前后（REQ_PRE/REQ_POST）与响应解析前后（PARSE_BEGIN/PARSE_END）加入诊断面包屑，用于精确定位卡在平台 HTTP 层还是解析/写盘阶段；拿到新日志后再做针对性修复。9-app 清单与 8 分区配置不变。",
     "修复 b33 点击「获取划线想法」仍整机卡死、锁屏无响应：①weread 后台 worker 优先级从 15 降到 23（RT-Thread 数值越小越高，原值高于 GUI=19，JSON/HTTP/SD 密集段把界面和输入线程饿死）；②移除每次 HTTP 交换都写 TF 卡 diag.log 的高频 SD 操作，诊断面包屑只在阶段边界写；③每批划线数从 4 回退到整夜实测稳定的 3，回填缓冲从 worker 栈移到 PSRAM 堆，并修正 batch=3 时日志越界读 cursors[3]。9-app 清单与 8 分区配置不变。",
     "修复两大致命问题：①打开书 err=2——fseek 桩把 RT-Thread lseek 成功返回的新位置原样透传，而标准 fseek 成功须返回 0，导致 zip_reader 的 fseek(SEEK_END) 判断恒失败、EPUB 永远打不开；现已按 C 标准返回 0/非0 并修正 SEEK_CUR 缓冲回补。②划线虚线空——bind 传物理路径 /sdcard/books/... 与书架虚拟路径 /WeRead/... 严格比对永不匹配，首次打开无 sidecar 时绑定失败；现已两边归一化比对。另修 HalFile 短读/短写导致书架记录错位与断点续传缓存损坏；补 /sdcard/.chenrd/diag.log 阶段面包屑。b32 的 64KB worker 栈、9-app 清单、8 分区配置不变。",
     "修复拉取划线想法必然死机：原版 ESP32 的 worker 栈 16*1024 是 word（64KB），移植到 SiFli 后被当成字节只剩 16KB，拉取想法走 cJSON 深递归 + 多个 512B 局部数组必爆栈硬死机；现已把 worker 栈补齐到 64KB（放 PSRAM，不占 SRAM）。同时在 /sdcard/.chenrd/diag.log 写入阶段面包屑，死机断串口后仍可读出最后卡在哪一步。b31 的全部官方 app 与 9-app 清单、8 分区刷机配置不变。",
@@ -57,7 +58,7 @@
     "fs_root.bin": {
       "size": 4587520,
       "address": "0x12b60000",
-      "sha256": "099f3768b92f7cf6f9183c14a79a177bc3f665a925deb8884c839ace0b0b21b5"
+      "sha256": "c86ef3156cd8a4cf3fdc0fa4940dace1a029fe1ec2809ddac491e9525d852b00"
     },
     "epd_waveform.bin": {
       "size": 253544,
@@ -65,6 +66,6 @@
       "sha256": "2aaedd965ebd1092026b3235e2b204aa615ef1d33e1743f01c367cf68657d46d"
     }
   },
-  "package_sha256": "eff54265e698d12fa313fece2d908328a0f57036d4a1c479cb31a3b459f89d33",
-  "package_size": 11000380
+  "package_sha256": "9ce7578316ab4254105f98215277858f5ffb62ab2d1ba2005e5356d4fbc5a520",
+  "package_size": 11000779
 }
