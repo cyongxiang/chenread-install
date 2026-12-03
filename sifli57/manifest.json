@@ -3,16 +3,16 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b30",
+  "version": "0.5.1-sifli57-b31",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-03T13:14:15+08:00",
-  "package": "chenread-0.5.1-sifli57-b30.zip",
+  "updated_at": "2026-12-03T14:26:08+08:00",
+  "package": "chenread-0.5.1-sifli57-b31.zip",
   "notes": [
-    "修复阅读页划线不显示：打开 EPUB 时未调用 weread_notes_bind()，导致按章划线缓存查不到、虚线永远画不出来；现在开书自动绑定书号与 spine→章节 UID，关闭时解绑。另修复索引缓存目录 errno 误判、wb 打开标志、4xx 错误码提示。",
+    "按用户要求纠正 b30：删除误加的旧基线 weread/anki/mreader 三个 app；微信读书子系统与书架只在 chenrd 模块内保留，书籍仍落 /sdcard/books、划线想法仍落 /sdcard/.chenrd/weread。全部官方 app（ai_demo/board/books/calendr/gallery/music/notes/weather）已用上午给的 12-02 官方源码重新编译，替换 b30 中取自 12-01 一键刷机包的旧 .so；每个模块导入符号均在 b26 RTM 导出表中逐一校验通过。主系统底座与 8 分区刷机配置不变。",
     "恢复官方基座全部应用：音乐、天气、日历、图库、笔记、内容看板、AI 对话，以及旧基座的 Anki、辰读阅读、微信读书；fs_root 共 12 个 app（b16–b29 只装了 books + chenrd）。所有模块导入符号均在固件 RTM 表中逐一校验通过。",
     "阅读页接入硬件 KEY2/KEY3 侧键翻页（与官方 books 阅读器一致）；上一章回到该章最后一页；动画流水线未就绪时自动退回普通重绘。",
     "修复取消下载/扫码后残留的取消标志：原来它会拦截全部 HalFile 读取，导致书架、划线缓存看起来失灵；现在空闲时自动复位。",
@@ -54,7 +54,7 @@
     "fs_root.bin": {
       "size": 4587520,
       "address": "0x12b60000",
-      "sha256": "ededc2ec9fb65b2132f1a91a9128bb8bc5d8903419d02683e5a15f42ca5f5950"
+      "sha256": "b8e41885607b51c965affcd6ba50ddf92c2ba31db54245caa9572a6df18c1af3"
     },
     "epd_waveform.bin": {
       "size": 253544,
@@ -62,6 +62,6 @@
       "sha256": "2aaedd965ebd1092026b3235e2b204aa615ef1d33e1743f01c367cf68657d46d"
     }
   },
-  "package_sha256": "08d1fec6138efb744c49898201ecc79aab55b9270c6b473af1a523679b797a30",
-  "package_size": 11227196
+  "package_sha256": "dd3bcc5147858dc81c3182024565767d20e71ab5eba92f36c33d3dd537ad3044",
+  "package_size": 10998757
 }
