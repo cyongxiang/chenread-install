@@ -3,18 +3,18 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b26r",
+  "version": "0.5.1-sifli57-b27",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-03T10:46:57+08:00",
-  "package": "chenread-0.5.1-sifli57-b26r.zip",
+  "updated_at": "2026-12-03T11:04:09+08:00",
+  "package": "chenread-0.5.1-sifli57-b27.zip",
   "notes": [
-    "b26r（b26 打包错误修复）：b26 固件本体无问题，但刷机配置沿用了官方 7 分区表，漏掉 fs_root.bin；勾选「全片擦除」后应用分区被擦空，开机 littlefs 挂载失败并进入重置页。本版把 fs_root.bin（含 chenrd、微信读书、字体资源）补回刷机配置，共 8 个分区，刷完直接进桌面。",
-    "刷机包已自带应用分区，正常刷入即可，无需手动勾选或取消任何选项；全片擦除也会被写回。",
-    "固件本体、lwIP TCP 池扩容（4->16 / NETCONN 8->24）、C++ extern \"C\" 符号修复等 b26 内容全部保留。"
+    "b27（硬件 L8/LCDC-CLUT 流水线优化）：chenrd 阅读器翻页改为双 L8 平面滑动，动画期间走平台 85.4 Hz ring-LUT pipeline，像素由 LCDC 256 项 CLUT 硬件转 2-bit，CPU 不再做 LUT 查表；结束由 GL16_FAST 自动收尾。",
+    "两页 L8 缓冲显式放 PSRAM；新 chenrd.so 的 185 个导入符号全部在 b26 固件 RTM 表中解析（原为 172）。固件本体未变。",
+    "继承 b26r 打包修复：刷机配置 8 个分区含 fs_root.bin@0x12b60000，正常刷入即可，不需要勾全片擦除。"
   ],
   "files": {
     "ftab.bin": {
@@ -50,7 +50,7 @@
     "fs_root.bin": {
       "size": 4587520,
       "address": "0x12b60000",
-      "sha256": "ce4790d8ef61b99506e71c873508c32f506ea000543fed8eae8d5a99cfe57032"
+      "sha256": "1c533e27ed0469045f10532be1c1aed7bae27b3a3182a12dc04bb40273f24527"
     },
     "epd_waveform.bin": {
       "size": 253544,
@@ -58,6 +58,6 @@
       "sha256": "2aaedd965ebd1092026b3235e2b204aa615ef1d33e1743f01c367cf68657d46d"
     }
   },
-  "package_sha256": "527d8292daf56b1a97cca0e271ac55b4128f12d87f50b4d848b9db0cf0172454",
-  "package_size": 10257382
+  "package_sha256": "3c0ab54edeb5a26c506e2cb781d5338fbb435efd872ed2953d074398377c9803",
+  "package_size": 10258219
 }
