@@ -3,19 +3,21 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b29",
+  "version": "0.5.1-sifli57-b30",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-03T11:51:31+08:00",
-  "package": "chenread-0.5.1-sifli57-b29.zip",
+  "updated_at": "2026-12-03T13:03:28+08:00",
+  "package": "chenread-0.5.1-sifli57-b30.zip",
   "notes": [
-    "辰读阅读页：打开已下载书籍不再静默回退官方 books 阅读器；失败时显示 err 阶段码，并在串口打印真实 EPUB 路径与失败点。",
-    "落盘：书籍固定 /sdcard/books，缓存与划线想法固定 /sdcard/.chenrd/weread（含 notes/<书号>/）；TF 卡不可写时明确报错，绝不静默改写到机身 /flash。",
-    "划线想法进度：每章开始即清空并显示阶段文字，避免沿用上一次的状态；网络重试仍显示章/阶段/重试/HTTP 码。",
-    "chenrd.so 183 个导入符号全部在 b26 固件 RTM 表解析；固件本体未变。继承 b26r 八分区修复：刷机配置含 fs_root.bin@0x12b60000，不需要勾全片擦除。"
+    "恢复官方基座全部应用：音乐、天气、日历、图库、笔记、内容看板、AI 对话，以及旧基座的 Anki、辰读阅读、微信读书；fs_root 共 12 个 app（b16–b29 只装了 books + chenrd）。所有模块导入符号均在固件 RTM 表中逐一校验通过。",
+    "阅读页接入硬件 KEY2/KEY3 侧键翻页（与官方 books 阅读器一致）；上一章回到该章最后一页；动画流水线未就绪时自动退回普通重绘。",
+    "修复取消下载/扫码后残留的取消标志：原来它会拦截全部 HalFile 读取，导致书架、划线缓存看起来失灵；现在空闲时自动复位。",
+    "退出应用时等待后台任务真正结束后再卸载模块，避免残留 SD 写句柄卡住板级重启/关机，并消除 worker 回调踩已卸载代码段的风险。",
+    "辰读仍固定落 TF 卡：书籍 /sdcard/books，缓存与划线想法 /sdcard/.chenrd/weread；继续使用官方 books 阅读器以外的自研阅读页。",
+    "继承 b26r 八分区修复：刷机配置含 fs_root.bin@0x12b60000，不要勾全片擦除。"
   ],
   "files": {
     "ftab.bin": {
@@ -51,7 +53,7 @@
     "fs_root.bin": {
       "size": 4587520,
       "address": "0x12b60000",
-      "sha256": "274ae5f7d7d0f430c8a30c2b61c42882a363dba13cf0cabfee996c297924745d"
+      "sha256": "e4dfd7e9c1d610a97536f6f15d10aee21e61783c09539add2138d9ab515063ee"
     },
     "epd_waveform.bin": {
       "size": 253544,
@@ -59,6 +61,6 @@
       "sha256": "2aaedd965ebd1092026b3235e2b204aa615ef1d33e1743f01c367cf68657d46d"
     }
   },
-  "package_sha256": "03600b79e3069d72f6909ec19dd0ce5bb7c2817719fa2f73f5c461447a8b9845",
-  "package_size": 10259173
+  "package_sha256": "0935e1dc353fa92ee9f71dbf1d95ae8bef406c3fee3a44a13fe66536d963e383",
+  "package_size": 11227106
 }
