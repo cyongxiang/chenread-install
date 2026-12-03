@@ -3,18 +3,19 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b28",
+  "version": "0.5.1-sifli57-b29",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-03T11:18:20+08:00",
-  "package": "chenread-0.5.1-sifli57-b28.zip",
+  "updated_at": "2026-12-03T11:51:31+08:00",
+  "package": "chenread-0.5.1-sifli57-b29.zip",
   "notes": [
-    "b28（阅读页 + 划线想法）：自研 EPUB 阅读页的 PSRAM 适配头此前把所有分配错误映射到内部 SRAM（仅剩约 110KB），大书必 OOM 后静默回退官方 books.so；现已改为平台 epd_app_alloc/realloc(EPD_APP_PSRAM)，并把打开失败原因显示出来。",
-    "划线想法拉取：单次网络超时 45s→12s、背退 20 次→5 次（约 90s 封顶）；4xx 永久错误立即失败并把 HTTP 码显示出来；进度页实时显示「第 N 章 · 请求划线/拉取想法 · 重试 k/5 · HTTP xxx」，不再 0/30 无反馈假死。",
-    "chenrd.so 186 个导入符号全部在 b26 固件 RTM 表解析；固件本体未变。继承 b26r 八分区修复：刷机配置含 fs_root.bin@0x12b60000，正常刷入即可，不需要勾全片擦除。"
+    "辰读阅读页：打开已下载书籍不再静默回退官方 books 阅读器；失败时显示 err 阶段码，并在串口打印真实 EPUB 路径与失败点。",
+    "落盘：书籍固定 /sdcard/books，缓存与划线想法固定 /sdcard/.chenrd/weread（含 notes/<书号>/）；TF 卡不可写时明确报错，绝不静默改写到机身 /flash。",
+    "划线想法进度：每章开始即清空并显示阶段文字，避免沿用上一次的状态；网络重试仍显示章/阶段/重试/HTTP 码。",
+    "chenrd.so 183 个导入符号全部在 b26 固件 RTM 表解析；固件本体未变。继承 b26r 八分区修复：刷机配置含 fs_root.bin@0x12b60000，不需要勾全片擦除。"
   ],
   "files": {
     "ftab.bin": {
@@ -50,7 +51,7 @@
     "fs_root.bin": {
       "size": 4587520,
       "address": "0x12b60000",
-      "sha256": "9e175eba0375f6c9f1fccc9dcf45c0f77dfcd09e507d77f3ff791cacc748aeb3"
+      "sha256": "274ae5f7d7d0f430c8a30c2b61c42882a363dba13cf0cabfee996c297924745d"
     },
     "epd_waveform.bin": {
       "size": 253544,
@@ -58,6 +59,6 @@
       "sha256": "2aaedd965ebd1092026b3235e2b204aa615ef1d33e1743f01c367cf68657d46d"
     }
   },
-  "package_sha256": "f9566fbda50600c01dee4ea89a95c39a7b072a964598c4b9c17b9982d19ab7d8",
-  "package_size": 10259186
+  "package_sha256": "03600b79e3069d72f6909ec19dd0ce5bb7c2817719fa2f73f5c461447a8b9845",
+  "package_size": 10259173
 }
