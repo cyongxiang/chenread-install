@@ -3,55 +3,55 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b25",
+  "version": "0.5.1-sifli57-b26",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-02T17:49:58+08:00",
-  "package": "chenread-0.5.1-sifli57-b25.zip",
+  "updated_at": "2026-12-03T10:25:57+08:00",
+  "package": "chenread-0.5.1-sifli57-b26.zip",
   "notes": [
-    "b25（修复返回桌面后打不开 + 网络错误可诊断）：修复退出重进时因 TF 卡探针翻转导致 weread_configure 返回 false、app_main -1 弹「应用打开失败」的问题；旧 worker 收尾期间一律沿用已生效存储根并允许启动。",
-    "UI 显示的服务层存储根与实际写入位置保持一致（按钮不会再出现「下载到机身」却写 TF 卡）。",
-    "网络错误不再只显示笼统文案：错误码 2 会显示传输层真实阶段（dns / tls-verify / timeout / first-data-timeout / route-not-ready 等）与 detail/verify，便于定位「网络在线但下载失败」的真正原因。",
-    "固件本体与 b24 逐字节一致，仅替换 fs_root.bin。请勾选「全片擦除」刷入；若下载仍失败，请把界面上「网络错误：...」这一行文字发回。"
+    "b26（官方固件整体升级）：同步 OpenSiFli/SiFli-EPD-Platform 12-02 更新，SDK 从 b27a6e12 升级到 90b28ab。包含 SDIO/TF 卡写状态与 DMA 恢复加固、rt_sem 死锁修复、LVGL 同步、硬件 AES/SHA/TRNG、mbedTLS 根证书刷新等底层修复。",
+    "修复「网络在线但下载失败」：lwIP TCP PCB 槽位从 4 扩容到 16、NETCONN 从 8 扩容到 24（真因是 detail=105 ENOBUFS，连续下载请求耗尽连接槽位）。",
+    "修复新 SDK 下 chenrd 的 C++ 名字改写问题（Arduino.h 引入平台头文件补 extern \"C\"），172 个导入符号全部通过新固件符号表验证。",
+    "固件本体（ER_IROM1/2、acpu、dfu、bootloader、ftab、波形）全部为新编译产物；保留 b25 的返回桌面打不开修复与网络错误诊断。请勾选「全片擦除」刷入。"
   ],
   "files": {
     "ftab.bin": {
       "size": 11288,
       "address": "0x12000000",
-      "sha256": "18026c28da972c3259cb6108289fb481ead911079cef8d68f48abdf147ad2949"
+      "sha256": "f0df7f52166b8de39789fafa24305e0a1d5c79e678ec7d3ed59a71b3792a879d"
     },
     "bootloader.bin": {
-      "size": 40336,
+      "size": 40380,
       "address": "0x12010000",
-      "sha256": "2f179880fec21a783aa5907edfa45106fc46e788df7a6c8fe9a8d0192a8dd6a1"
+      "sha256": "3012c7c9d82fe3a3099aa4ad3dbd2ae83732c6f71953ade9a8816c659dfba1d6"
     },
     "ER_IROM1.bin": {
-      "size": 3669808,
+      "size": 3700712,
       "address": "0x12020000",
-      "sha256": "dc8c093cabaf0d31e8acb672b0b37173c182baf67cebfb7dabbd041b472c849a"
+      "sha256": "f330b4bf24faf40cd0b6ab75deeded9f1b8eabbfd9d6f8cc0ed27ecab98d7957"
     },
     "ER_IROM2.bin": {
       "size": 6663392,
       "address": "0x123c0000",
-      "sha256": "b67608da1fb7d42e931a56d46aedb12d357ef356ae440d299508ee10a9481d0b"
+      "sha256": "87cb84b35fa84bc1ca6833e05e91279339a1492880adaf71bea4a0a7ed684607"
     },
     "acpu.bin": {
-      "size": 918592,
+      "size": 921768,
       "address": "0x12a26000",
-      "sha256": "3803b40586031add481be9fca649cc1afc91faa4158fa4301042b33caf6a7fc6"
+      "sha256": "e6628714ca219441caf6f67e6619a55b08b7027cea13a392cd2f04e5f832f76c"
     },
     "dfu.bin": {
-      "size": 80784,
+      "size": 80824,
       "address": "0x12fc0000",
-      "sha256": "0e4cdb77f1bf0a5397b1d0deaa02b27a30fd1cfaf14bc82898ad952d12749b1a"
+      "sha256": "b558e11e8a6b73064f43135605546e79b5723c652120d3fee7010398a5cc7bd7"
     },
     "fs_root.bin": {
       "size": 4587520,
       "address": "0x12b60000",
-      "sha256": "1f4ece6fbc04617d74d1e1913d9c6f99ae51c26c738a16370649ccbb173a43ae"
+      "sha256": "ce4790d8ef61b99506e71c873508c32f506ea000543fed8eae8d5a99cfe57032"
     },
     "epd_waveform.bin": {
       "size": 253544,
@@ -59,6 +59,6 @@
       "sha256": "2aaedd965ebd1092026b3235e2b204aa615ef1d33e1743f01c367cf68657d46d"
     }
   },
-  "package_sha256": "53799696dd3bf1bc642b485935d27e93be1cc06dbf43762971981fefbc3753a2",
-  "package_size": 15088181
+  "package_sha256": "19d9a95cae6b6d782acdd23194a4b07aa8a0fd230cdd18fa793852fd3a108205",
+  "package_size": 10257613
 }
