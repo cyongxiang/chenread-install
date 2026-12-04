@@ -3,16 +3,16 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b40",
+  "version": "0.5.1-sifli57-b41",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-04T11:31:09+08:00",
-  "package": "chenread-0.5.1-sifli57-b40.zip",
+  "updated_at": "2026-12-04T11:45:20+08:00",
+  "package": "chenread-0.5.1-sifli57-b41.zip",
   "notes": [
-    "战略转向首版：放弃 chenrd 自研阅读器，改用官方 books 阅读器作宿主。books.so 改造：(1) reader_note_ui_open() 探测 noteref 锚点，wn_ 开头交自研翻页弹窗，其余链接保持官方气泡兜底（官方书完全不受影响）；(2) 新增 weread_popup.c，从 /sdcard/.chenrd/weread/notes/<bookid>/ch_<ch>.bin 读微信划线全量想法，LVGL 翻页弹窗，无字数上限、可翻页。配套离线工具把微信划线注入 EPUB 的 noteref 锚点。chenrd.so 与 b39 相同。9-app、8 分区不变。真机验证版。",
+    "战略转向首版：放弃 chenrd 自研阅读器，改用官方 books 阅读器作宿主。books.so 改造：(1) reader_note_ui_open() 探测 noteref 锚点，wn_ 开头交自研翻页弹窗，其余链接保持官方气泡兜底（官方书完全不受影响）；(2) 新增 weread_popup.c，从 /sdcard/.chenrd/weread/notes/<bookid>/ch_<ch>.bin 读微信划线全量想法，LVGL 翻页弹窗，无字数上限、可翻页。配套离线工具把微信划线注入 EPUB 的 noteref 锚点。【b41】chenrd.so 更新：下载 EPUB 直接落 /sdcard 根目录（官方书架可扫）、点书用 app_content_open 交官方 books 阅读器、启动时把旧 /sdcard/books 的书一次性迁到根目录。9-app、8 分区不变。",
     "两个确定性 bug 修复：(1) 修 b38 引入的『退出后打不开 + 关机重启无效』：b38 的防休眠守卫 service run 用 for(;;)wait 且不检查 STOP，模块卸载/关机时平台 stop 该 service 后 worker 线程不退出，导致 service 无法退休、模块引用不释放→辰读二次打开失败、关机卡在 drain service。现按官方 notes/frontlight 语义检查 EPD_SERVICE_STOP/cancelled 后退出。(2) 修复阅读器正文缺字/字距拉伸：SiFli 阅读字体在 compute core 异步渲染，而 chenrd 自研排版一次性同步手绘 fb，首次绘制时字形未就绪被跳过。现加未就绪字形计数 + LVGL 定时器，后台渲染完成后自动重绘当前页，直到字形齐全；保留字号可调、划线虚线等全部功能。9-app 与 8 分区不变。",
     "两个体验修复（b37 已修死机，本版修体验）：(1) 拉取划线想法/下载书期间防止系统休眠：照官方 music/notes 模块的 sleep_guard 机制注册守卫 service，worker 全程持有休眠守卫，网络任务不再因自动休眠断 WiFi 而半途失败；完成后归还守卫恢复自动休眠。(2) 恢复原版网络韧性：重试 5 次/6s 封顶(90s 窗口)改回原版 20 次/30s 封顶(约 8 分钟)，夜间路由器重启/WiFi 瞬断不再把整章任务打死——这正是「拉到 40% 退出再进从 0 开始」的根因（章级续传逻辑与原版完全一致，未完成章的 .part 在原版也会被丢弃，靠长窗口保证能跑完）。9-app 与 8 分区不变。",
     "划线拉取死机根因修复：原版 ESP32 配置 CONFIG_SPIRAM_USE_MALLOC=y 让所有 std::string/vector 的 malloc 自动走 PSRAM，移植到 SiFli 时这层丢失——malloc 被映射成 rt_malloc（内部 SRAM，仅剩约 26KB）。readReviews 每页 ~70KB 响应在 std::string::append 扩容时打爆内部 SRAM，连带 TLS/SDMMC/LVGL 分配失败→整机硬死、锁屏无响应；而 underlines GET响应小故每次成功。本版复刻原版语义：malloc ≥16B 走 PSRAM、<16B 走内部 SRAM，free 统一 rt_free（按 owner 自动释放）、realloc 用 rt_realloc。9-app 与 8 分区不变。",
@@ -63,7 +63,7 @@
     "fs_root.bin": {
       "size": 4587520,
       "address": "0x12b60000",
-      "sha256": "ef89121d0b1128036e4460123ef4a6a6ff0ae9094fed6d9182880bb3254b56b9"
+      "sha256": "1bc0f4021b84c7d2ea9af42619ebe2e76335ddf442bd5761a09e47462ecbd0b7"
     },
     "epd_waveform.bin": {
       "size": 253544,
@@ -71,6 +71,6 @@
       "sha256": "2aaedd965ebd1092026b3235e2b204aa615ef1d33e1743f01c367cf68657d46d"
     }
   },
-  "package_sha256": "7801360c81787deb1915892a4728d13f6bfbb6172d83536b39fc8684e6b14df4",
-  "package_size": 11006434
+  "package_sha256": "8e7f923c2e6418010200b9ec08747ba8c2a609158778af5bdc06c0c2c57a2aa0",
+  "package_size": 10936316
 }
