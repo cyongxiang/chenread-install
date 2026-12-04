@@ -3,15 +3,16 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b51",
+  "version": "0.5.1-sifli57-b52",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-04T22:29:37+08:00",
-  "package": "chenread-0.5.1-sifli57-b51.zip",
+  "updated_at": "2026-12-04T23:21:29+08:00",
+  "package": "chenread-0.5.1-sifli57-b52.zip",
   "notes": [
+    "【b52】划线改走官方 books 运行时动态打标（不再改 EPUB）：拉取的划线想法本就在 SD 卡 WRN2 缓存，官方 books 原生 noteref 链路（虚线+点击弹全量想法）也完整，唯一缺口是书页里没有可点锚点。本版在 HCPU 侧 document 文本事件流里读 .wrid 取书号、读当前章缓存，按 0.5.1 的整章连续文本匹配（去空白/U+3000/U+200B）给划线句动态打 noteref 标记。无 .wrid/无缓存的官方书走原路径不受影响。chenrd 侧停用 EPUB 注入避免双重标记。注意：这是核心解析器改动，需真机验证；如异常可回退 b51。【b51】修复书内不显示划线：章节正文被 sanitizeChapter 插入 <!--wr-co:N--> 偏移标记切成多节点，旧注入器逐节点拿整句匹配必败→links=0→书里无划线。改为整章扁平连续文本匹配+映射回原节点包<a>，并去 U+200B 零宽空格（对齐原版 dec_normalize）。【b50】修复二次打不开+关机困难：守卫 service 传 module 句柄时被框架二次 app_module_open pin 住 chenrd.so，退出 nref 不归零→静态段 active 残留→二次启动被拒、关机 drain 卡死。改用独立 id chenrd_guard + module=NULL（与官方 frontlight/portal 一致），不 pin 模块。保留写卡诊断。【b48】修复无封面书下载失败：封面无 URL/被跳过时不再 fail(CoverUnavailable)，直接进入 FetchToc 走目录/正文下载（packageBook 本就支持无封面）。顺带澄清误报文案：error 12 显示为「缺少目录缓存」是 notes 的码串到下载流程，真因是 WeReadClient::CoverUnavailable=12（封面获取失败）。【b47】修复辰读打不开（app START failed err=-1）根因：weread_configure() 的路径校验 rooted() 只接受带尾斜杠的 /sdcard/，而 b41 起书籍根已改为裸根 /sdcard，strncmp(\"/sdcard\",\"/sdcard/\",8) 在第 8 字节 '\\0' vs '/' 必失败 → configure 返回 false → app_main return -1 → 框架拒绝启动，桌面点辰读永远打不开。改为严格边界的裸根匹配（/sdcard 或 /sdcard/xxx，不接受 /sdcardevil）。同步修复串口监控页：浏览器 open 默认拉高 DTR/RTS 会把 CH343 踢进 bootrom，现按主流监控页做法在 open 后立即 setSignals 拉低 DTR/RTS，并设 flowControl:none。【b46】诊断对照版：fs_root 回退到 b43。【b45】修休眠守卫 service id 引用归零 + 入口自愈复位残留状态。【b44】锚点尾号改缓存骨架行号、弹窗缓冲按实际字数、全角空格折叠索引对齐。【b43】旧书打开自动补注入 wn_ 锚点。【b42】划线想法自动注入 EPUB，官方 books 原生下划线 + wn_ 弹窗全量想法。",
     "【b51】修复书内不显示划线：章节正文被 sanitizeChapter 插入 <!--wr-co:N--> 偏移标记切成多节点，旧注入器逐节点拿整句匹配必败→links=0→书里无划线。改为整章扁平连续文本匹配+映射回原节点包<a>，并去 U+200B 零宽空格（对齐原版 dec_normalize）。【b50】修复二次打不开+关机困难：守卫 service 传 module 句柄时被框架二次 app_module_open pin 住 chenrd.so，退出 nref 不归零→静态段 active 残留→二次启动被拒、关机 drain 卡死。改用独立 id chenrd_guard + module=NULL（与官方 frontlight/portal 一致），不 pin 模块。保留写卡诊断。【b48】修复无封面书下载失败：封面无 URL/被跳过时不再 fail(CoverUnavailable)，直接进入 FetchToc 走目录/正文下载（packageBook 本就支持无封面）。顺带澄清误报文案：error 12 显示为「缺少目录缓存」是 notes 的码串到下载流程，真因是 WeReadClient::CoverUnavailable=12（封面获取失败）。【b47】修复辰读打不开（app START failed err=-1）根因：weread_configure() 的路径校验 rooted() 只接受带尾斜杠的 /sdcard/，而 b41 起书籍根已改为裸根 /sdcard，strncmp(\"/sdcard\",\"/sdcard/\",8) 在第 8 字节 '\\0' vs '/' 必失败 → configure 返回 false → app_main return -1 → 框架拒绝启动，桌面点辰读永远打不开。改为严格边界的裸根匹配（/sdcard 或 /sdcard/xxx，不接受 /sdcardevil）。同步修复串口监控页：浏览器 open 默认拉高 DTR/RTS 会把 CH343 踢进 bootrom，现按主流监控页做法在 open 后立即 setSignals 拉低 DTR/RTS，并设 flowControl:none。【b46】诊断对照版：fs_root 回退到 b43。【b45】修休眠守卫 service id 引用归零 + 入口自愈复位残留状态。【b44】锚点尾号改缓存骨架行号、弹窗缓冲按实际字数、全角空格折叠索引对齐。【b43】旧书打开自动补注入 wn_ 锚点。【b42】划线想法自动注入 EPUB，官方 books 原生下划线 + wn_ 弹窗全量想法。",
     "【b50】修复二次打不开+关机困难：守卫 service 传 module 句柄时被框架二次 app_module_open pin 住 chenrd.so，退出 nref 不归零→静态段 active 残留→二次启动被拒、关机 drain 卡死。改用独立 id chenrd_guard + module=NULL（与官方 frontlight/portal 一致），不 pin 模块。保留写卡诊断。【b48】修复无封面书下载失败：封面无 URL/被跳过时不再 fail(CoverUnavailable)，直接进入 FetchToc 走目录/正文下载（packageBook 本就支持无封面）。顺带澄清误报文案：error 12 显示为「缺少目录缓存」是 notes 的码串到下载流程，真因是 WeReadClient::CoverUnavailable=12（封面获取失败）。【b47】修复辰读打不开（app START failed err=-1）根因：weread_configure() 的路径校验 rooted() 只接受带尾斜杠的 /sdcard/，而 b41 起书籍根已改为裸根 /sdcard，strncmp(\"/sdcard\",\"/sdcard/\",8) 在第 8 字节 '\\0' vs '/' 必失败 → configure 返回 false → app_main return -1 → 框架拒绝启动，桌面点辰读永远打不开。改为严格边界的裸根匹配（/sdcard 或 /sdcard/xxx，不接受 /sdcardevil）。同步修复串口监控页：浏览器 open 默认拉高 DTR/RTS 会把 CH343 踢进 bootrom，现按主流监控页做法在 open 后立即 setSignals 拉低 DTR/RTS，并设 flowControl:none。【b46】诊断对照版：fs_root 回退到 b43。【b45】修休眠守卫 service id 引用归零 + 入口自愈复位残留状态。【b44】锚点尾号改缓存骨架行号、弹窗缓冲按实际字数、全角空格折叠索引对齐。【b43】旧书打开自动补注入 wn_ 锚点。【b42】划线想法自动注入 EPUB，官方 books 原生下划线 + wn_ 弹窗全量想法。",
     "【b49】诊断版：注入器把 cache_ch/rows/links/miss 写进 TF 卡 diag.log，用 U 盘读卡器读取。【b48】修复无封面书下载失败：封面无 URL/被跳过时不再 fail(CoverUnavailable)，直接进入 FetchToc 走目录/正文下载（packageBook 本就支持无封面）。顺带澄清误报文案：error 12 显示为「缺少目录缓存」是 notes 的码串到下载流程，真因是 WeReadClient::CoverUnavailable=12（封面获取失败）。【b47】修复辰读打不开（app START failed err=-1）根因：weread_configure() 的路径校验 rooted() 只接受带尾斜杠的 /sdcard/，而 b41 起书籍根已改为裸根 /sdcard，strncmp(\"/sdcard\",\"/sdcard/\",8) 在第 8 字节 '\\0' vs '/' 必失败 → configure 返回 false → app_main return -1 → 框架拒绝启动，桌面点辰读永远打不开。改为严格边界的裸根匹配（/sdcard 或 /sdcard/xxx，不接受 /sdcardevil）。同步修复串口监控页：浏览器 open 默认拉高 DTR/RTS 会把 CH343 踢进 bootrom，现按主流监控页做法在 open 后立即 setSignals 拉低 DTR/RTS，并设 flowControl:none。【b46】诊断对照版：fs_root 回退到 b43。【b45】修休眠守卫 service id 引用归零 + 入口自愈复位残留状态。【b44】锚点尾号改缓存骨架行号、弹窗缓冲按实际字数、全角空格折叠索引对齐。【b43】旧书打开自动补注入 wn_ 锚点。【b42】划线想法自动注入 EPUB，官方 books 原生下划线 + wn_ 弹窗全量想法。",
@@ -71,7 +72,7 @@
     "fs_root.bin": {
       "size": 4587520,
       "address": "0x12b60000",
-      "sha256": "e02bc99cbad2572efd199b22bdc9740a775492b32daecff681d7b2b033a67967"
+      "sha256": "6bfc23fc91e27bcef2b8bc751c4a803d576b2e677a4967e7215bb91f2c0816af"
     },
     "epd_waveform.bin": {
       "size": 253544,
@@ -79,6 +80,6 @@
       "sha256": "2aaedd965ebd1092026b3235e2b204aa615ef1d33e1743f01c367cf68657d46d"
     }
   },
-  "package_sha256": "5c3c02ec1029cf5a371fa38ef92c21daf4ed568560e020f6e350b2c70584a90a",
-  "package_size": 10949280
+  "package_sha256": "a98904a53d71284c9c22dc2383d3a07e13fc09db693557cbc9bad59725590d25",
+  "package_size": 10941766
 }
