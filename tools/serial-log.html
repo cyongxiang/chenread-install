@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>辰读串口日志 · 安全只读</title>
+<style>
+  body{font-family:system-ui,"Microsoft YaHei",sans-serif;margin:20px;background:#1e1e1e;color:#e0e0e0}
+  h1{font-size:20px;margin:0 0 6px}
+  .hint{color:#aaa;font-size:13px;line-height:1.6;margin-bottom:14px}
+  button{padding:9px 16px;margin-right:8px;font-size:14px;cursor:pointer;border:0;border-radius:5px;background:#0a84ff;color:#fff}
+  button:disabled{background:#555;cursor:not-allowed}
+  #status{font-size:13px;color:#ffd166;margin-left:8px}
+  #log{width:100%;height:62vh;background:#000;color:#7CFC7C;font-family:Consolas,monospace;font-size:12px;
+       border:1px solid #444;border-radius:5px;padding:10px;box-sizing:border-box;white-space:pre-wrap;word-break:break-all}
+  .err{color:#ff6b6b}
+</style>
+</head>
+<body>
+<h1>辰读串口日志 · 安全只读</h1>
+<p class="hint">
+  本页用浏览器 Web Serial 读串口，和刷机页同一套机制，<b>不会碰 DTR/RTS，不会踢 bootrom</b>。<br>
+  操作：① 先关掉刷机页标签页（避免串口被占）→ ② 点"连接串口"选 COM12 → ③ 在设备上点辰读复现 → ④ 点"下载日志"发给我。
+</p>
+<button id="connect">连接串口</button>
+<button id="download" disabled>下载日志</button>
+<button id="clear">清空</button>
+<span id="status">未连接</span>
+<pre id="log"></pre>
+
+<script>
+const logEl = document.getElementById('log');
+const statusEl = document.getElementById('status');
+const btnConnect = document.getElementById('connect');
+const btnDownload = document.getElementById('download');
+let port = null, reader = null, reading = false, buf = '';
+
+function append(s){
+  buf += s;
+  logEl.textContent = buf;
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+btnConnect.onclick = async () => {
+  if (reading) { reading = false; try{ reader && reader.cancel(); }catch(e){} return; }
+  try {
+    if (!navigator.serial) { statusEl.textContent = '浏览器不支持 Web Serial，请用 Chrome/Edge'; return; }
+    port = await navigator.serial.requestPort();
+    // 关键：只设波特率，绝不 setSignals（不碰 DTR/RTS）
+    await port.open({ baudRate: 1000000 });
+    statusEl.textContent = '已连接 1000000 · 只读中';
+    btnConnect.textContent = '断开';
+    btnDownload.disabled = false;
+    reading = true;
+    const decoder = new TextDecoderStream();
+    const pipe = port.readable.pipeTo(decoder.writable);
+    reader = decoder.readable.getReader();
+    while (reading) {
+      const {value, done} = await reader.read();
+      if (done) break;
+      append(value);
+    }
+  } catch(e){
+    append('\n[ERR] ' + (e && e.message ? e.message : e) + '\n');
+    statusEl.textContent = '错误：' + (e && e.message ? e.message : e);
+    btnConnect.textContent = '连接串口';
+  }
+};
+
+btnDownload.onclick = () => {
+  const blob = new Blob([buf], {type:'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'chenrd_serial_' + Date.now() + '.log';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+};
+
+document.getElementById('clear').onclick = () => { buf=''; logEl.textContent=''; };
+</script>
+</body>
+</html>
