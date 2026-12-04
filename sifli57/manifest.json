@@ -3,15 +3,16 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b38",
+  "version": "0.5.1-sifli57-b39",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-04T09:33:58+08:00",
-  "package": "chenread-0.5.1-sifli57-b38.zip",
+  "updated_at": "2026-12-04T10:01:03+08:00",
+  "package": "chenread-0.5.1-sifli57-b39.zip",
   "notes": [
+    "两个确定性 bug 修复：(1) 修 b38 引入的『退出后打不开 + 关机重启无效』：b38 的防休眠守卫 service run 用 for(;;)wait 且不检查 STOP，模块卸载/关机时平台 stop 该 service 后 worker 线程不退出，导致 service 无法退休、模块引用不释放→辰读二次打开失败、关机卡在 drain service。现按官方 notes/frontlight 语义检查 EPD_SERVICE_STOP/cancelled 后退出。(2) 修复阅读器正文缺字/字距拉伸：SiFli 阅读字体在 compute core 异步渲染，而 chenrd 自研排版一次性同步手绘 fb，首次绘制时字形未就绪被跳过。现加未就绪字形计数 + LVGL 定时器，后台渲染完成后自动重绘当前页，直到字形齐全；保留字号可调、划线虚线等全部功能。9-app 与 8 分区不变。",
     "两个体验修复（b37 已修死机，本版修体验）：(1) 拉取划线想法/下载书期间防止系统休眠：照官方 music/notes 模块的 sleep_guard 机制注册守卫 service，worker 全程持有休眠守卫，网络任务不再因自动休眠断 WiFi 而半途失败；完成后归还守卫恢复自动休眠。(2) 恢复原版网络韧性：重试 5 次/6s 封顶(90s 窗口)改回原版 20 次/30s 封顶(约 8 分钟)，夜间路由器重启/WiFi 瞬断不再把整章任务打死——这正是「拉到 40% 退出再进从 0 开始」的根因（章级续传逻辑与原版完全一致，未完成章的 .part 在原版也会被丢弃，靠长窗口保证能跑完）。9-app 与 8 分区不变。",
     "划线拉取死机根因修复：原版 ESP32 配置 CONFIG_SPIRAM_USE_MALLOC=y 让所有 std::string/vector 的 malloc 自动走 PSRAM，移植到 SiFli 时这层丢失——malloc 被映射成 rt_malloc（内部 SRAM，仅剩约 26KB）。readReviews 每页 ~70KB 响应在 std::string::append 扩容时打爆内部 SRAM，连带 TLS/SDMMC/LVGL 分配失败→整机硬死、锁屏无响应；而 underlines GET响应小故每次成功。本版复刻原版语义：malloc ≥16B 走 PSRAM、<16B 走内部 SRAM，free 统一 rt_free（按 owner 自动释放）、realloc 用 rt_realloc。9-app 与 8 分区不变。",
     "全面移植适配审查修复：①「查看划线想法」页面与批量下载面板因 detail 判定误加视图条件而永不可达，已修复；②阅读器划线虚线/辅助线灰度 gray<<4 被截断成纯黑，已改为 L8 原样灰度；③字体 face_ready 用 0x4e00 单字探测形成死锁、native 字体永久空白，已改为字体对象存在即可用；④划线缓冲 80KB 从内部 SRAM 改 PSRAM；⑤关 book_layout 时清理 marks 防串书；⑥.wrid sidecar 用物理路径读写（原走虚拟路径映射恒失败）；⑦返回键改为分层回退不再直接退出；⑧取消进度同步不再误报失败。9-app 清单与 8 分区配置不变。",
@@ -61,7 +62,7 @@
     "fs_root.bin": {
       "size": 4587520,
       "address": "0x12b60000",
-      "sha256": "3b023d4ac17eefa94c93e5a55766660a5d5c3499172dc3bd26580a1d954a7433"
+      "sha256": "c1edd3414be6fa2cea129877ca2890a4ff97fba5b250ead0080da3331e5a7dbf"
     },
     "epd_waveform.bin": {
       "size": 253544,
@@ -69,6 +70,6 @@
       "sha256": "2aaedd965ebd1092026b3235e2b204aa615ef1d33e1743f01c367cf68657d46d"
     }
   },
-  "package_sha256": "34a8368c1233d1c1b8c638c220cd2c73fd7ed7eaf2a6940eb9c70b96ba5aaf05",
-  "package_size": 11002478
+  "package_sha256": "e81e77cd2c1441f4532d66a266e52b95549c780d6b8913c812e8a3ebf8440afd",
+  "package_size": 11003145
 }
