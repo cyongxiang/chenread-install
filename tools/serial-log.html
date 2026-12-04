@@ -19,7 +19,7 @@
 <body>
 <h1>辰读串口日志 · 安全只读</h1>
 <p class="hint">
-  本页用浏览器 Web Serial 读串口，和刷机页同一套机制，<b>不会碰 DTR/RTS，不会踢 bootrom</b>。<br>
+  本页用浏览器 Web Serial 只读串口，<b>连接后立刻主动拉低 DTR/RTS，不会踢 bootrom</b>。<br>
   操作：① 先关掉刷机页标签页（避免串口被占）→ ② 点"连接串口"选 COM12 → ③ 在设备上点辰读复现 → ④ 点"下载日志"发给我。
 </p>
 <button id="connect">连接串口</button>
@@ -46,9 +46,19 @@ btnConnect.onclick = async () => {
   try {
     if (!navigator.serial) { statusEl.textContent = '浏览器不支持 Web Serial，请用 Chrome/Edge'; return; }
     port = await navigator.serial.requestPort();
-    // 关键：只设波特率，绝不 setSignals（不碰 DTR/RTS）
-    await port.open({ baudRate: 1000000 });
-    statusEl.textContent = '已连接 1000000 · 只读中';
+    // 【关键修复】浏览器 open 时默认会拉高 DTR/RTS，CH343 把它接到 BOOT/RESET，
+    // 设备会直接进 bootrom 死机。必须：① flowControl:'none' ② open 后立刻主动拉低
+    // DTR/RTS（照搬 bobo 监控页实现）。bufferSize 放大防高速日志丢字节。
+    await port.open({
+      baudRate: 1000000,
+      dataBits: 8,
+      stopBits: 1,
+      parity: 'none',
+      flowControl: 'none',
+      bufferSize: 65536
+    });
+    await port.setSignals({ dataTerminalReady: false, requestToSend: false });
+    statusEl.textContent = '已连接 1000000 · DTR/RTS 已拉低 · 只读中';
     btnConnect.textContent = '断开';
     btnDownload.disabled = false;
     reading = true;

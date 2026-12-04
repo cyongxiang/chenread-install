@@ -3,15 +3,16 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b46",
+  "version": "0.5.1-sifli57-b47",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-04T15:08:13+08:00",
-  "package": "chenread-0.5.1-sifli57-b46.zip",
+  "updated_at": "2026-12-04T15:31:58+08:00",
+  "package": "chenread-0.5.1-sifli57-b47.zip",
   "notes": [
+    "【b47】修复辰读打不开（app START failed err=-1）根因：weread_configure() 的路径校验 rooted() 只接受带尾斜杠的 /sdcard/，而 b41 起书籍根已改为裸根 /sdcard，strncmp(\"/sdcard\",\"/sdcard/\",8) 在第 8 字节 '\\0' vs '/' 必失败 → configure 返回 false → app_main return -1 → 框架拒绝启动，桌面点辰读永远打不开。改为严格边界的裸根匹配（/sdcard 或 /sdcard/xxx，不接受 /sdcardevil）。同步修复串口监控页：浏览器 open 默认拉高 DTR/RTS 会把 CH343 踢进 bootrom，现按主流监控页做法在 open 后立即 setSignals 拉低 DTR/RTS，并设 flowControl:none。【b46】诊断对照版：fs_root 回退到 b43。【b45】修休眠守卫 service id 引用归零 + 入口自愈复位残留状态。【b44】锚点尾号改缓存骨架行号、弹窗缓冲按实际字数、全角空格折叠索引对齐。【b43】旧书打开自动补注入 wn_ 锚点。【b42】划线想法自动注入 EPUB，官方 books 原生下划线 + wn_ 弹窗全量想法。",
     "【b46】诊断对照版：fs_root 完整回退到 b43（已知可正常打开的版本），仅更新版本号。用于区分「辰读打不开」是 b44/b45 代码改动引起，还是设备/TF 卡状态引起。若本版能打开，则锁定为 b44 引入的改动；若仍打不开，则为设备侧状态问题。【b45】修复辰读「只能开一次、回桌面打不开、必须重启」：休眠守卫 service 原用自造 id chenrd_slp，框架把 id 当 app_id 去找不存在的 chenrd_slp.so，导致模块引用无法归零、静态 active 残留挡住二次进入。改为用真实 app id chenrd（官方同名模式）+ 退出时显式停守卫+ 入口自愈复位残留状态。三道防线保证每次进入都从干净态开始。【b44】源码级链审阅修复三处真机隐患：①锚点尾号改用缓存骨架行号，划线没匹配上正文时后续弹窗不再串到别人的想法；②弹窗按实际字数分配缓冲并校验写入长度，长想法不截断、不越界；③全角空格折叠与原文字节索引严格对齐，锚点不再包错位置。【b43】旧书补注入：打开已下载书籍时，若该书已有划线缓存但书内没有 wn_ 锚点，打开前自动补注入一次（检测只读一章，已注入零开销，失败静默不挡开书）。【b42】微信划线想法自动注入 EPUB：拉取划线成功后，设备端把 WRN2/v5 章缓存里的划线句包成 noteref 锚点（wn_<书号>_<章>_<序号>），原序重打包到 .wrpart，校验通过后原子替换成品书；官方 books 原生画下划线并上报链接，books.so 的 wn_ hook 弹出全量翻页想法（直接读 SD 缓存，无字数上限）。注入失败保留原书，缓存与详情页查看不受影响。重复拉取会先剥离旧锚点再注入，避免序号错位。9-app、8 分区不变。",
     "【b43】旧书补注入：打开已下载书籍时，若该书已有划线缓存但书内没有 wn_ 锚点，打开前自动补注入一次（检测只读一章，已注入零开销，失败静默不挡开书）。【b42】微信划线想法自动注入 EPUB：拉取划线成功后，设备端把 WRN2/v5 章缓存里的划线句包成 noteref 锚点（wn_<书号>_<章>_<序号>），原序重打包到 .wrpart，校验通过后原子替换成品书；官方 books 原生画下划线并上报链接，books.so 的 wn_ hook 弹出全量翻页想法（直接读 SD 缓存，无字数上限）。注入失败保留原书，缓存与详情页查看不受影响。重复拉取会先剥离旧锚点再注入，避免序号错位。9-app、8 分区不变。",
     "【b42】微信划线想法自动注入 EPUB：拉取划线成功后，设备端把 WRN2/v5 章缓存里的划线句包成 noteref 锚点（wn_<书号>_<章>_<序号>），原序重打包到 .wrpart，校验通过后原子替换成品书；官方 books 原生画下划线并上报链接，books.so 的 wn_ hook 弹出全量翻页想法（直接读 SD 缓存，无字数上限）。注入失败保留原书，缓存与详情页查看不受影响。重复拉取会先剥离旧锚点再注入，避免序号错位。9-app、8 分区不变。",
@@ -66,7 +67,7 @@
     "fs_root.bin": {
       "size": 4587520,
       "address": "0x12b60000",
-      "sha256": "1fb31d7162b10ac9fd16f776b908c5d0d94409afa2213ed114c2ef60b03113b6"
+      "sha256": "e7db79ea43320c0b98deb113ccf9ec4d30db4afd8dc85401fd1aade6901e24d1"
     },
     "epd_waveform.bin": {
       "size": 253544,
@@ -74,6 +75,6 @@
       "sha256": "2aaedd965ebd1092026b3235e2b204aa615ef1d33e1743f01c367cf68657d46d"
     }
   },
-  "package_sha256": "be76521321878d53f69e126fb28b1f8ba975fc5f3f48b739cac7a59a5d5851f3",
-  "package_size": 10944927
+  "package_sha256": "08c2d0fe64f1b01a6b5de9346fa30939a28eeddb080614f8673fc4dc8e928fd3",
+  "package_size": 10945849
 }
