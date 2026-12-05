@@ -3,15 +3,16 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b58",
+  "version": "0.5.1-sifli57-b59",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-05T22:46:56+08:00",
-  "package": "chenread-0.5.1-sifli57-b58.zip",
+  "updated_at": "2026-12-05T23:17:17+08:00",
+  "package": "chenread-0.5.1-sifli57-b59.zip",
   "notes": [
+    "【b59 划线扫描致命 bug 修复】b58 拍屏只有 DEC FRAME/load_fail，根因是全书扫描判断缓存文件名时把 ch_000000.bin 的 13 字节写成 12，所有 WRN2 章缓存被过滤，划线数永远为 0。b59 改回 13；诊断保留 LOAD/WRID 行并新增 LOAD scan files/loaded/marks 摘要，便于确认缓存到底读没读到。",
     "【b58 真根因修复】b57 拍屏定死：WRID FAIL open fd<0 → LOAD FAIL no_wrid。.wrid 书号文件只有从辰读书架点书时才写，直接从官方 books 打开时永不存在，而 reader_marks_load 死依赖它，导致 b51-b57 全链静默。b58 彻底不依赖 sidecar：读不到 .wrid 时扫描 notes/ 下所有 book 目录的全部缓存，靠页内原文 vs 划线原文匹配区分（0.5.1 mark_find 算法，别的书句子不会出现在当前页），wn_ target 用缓存目录真实 bookId，弹窗读同一份缓存；缓存改为按书名判断，一本书只扫一次、翻页不重扫。【b57 诊断增强版】diag_reset 连 s_loaded 一起清保证每帧完整写 LOAD 详情；read_book_id 加 WRID open/got 诊断；buffer 加大到 4096，label 只显示最后 10 行。【b56 屏幕诊断版】rm_diag 同时攒内存 buffer，ui_bind 画在书页顶部，拍屏定位断点。【b55 章号根治版】去掉 spine==UINT32_MAX 提前返回，扫描 notes/<bookid>/ 下全部 ch_*.bin。【b54 根治版】辰读书架点书打开前写 <epub>.wrid；彻底删除自研阅读器与 EPUB 注入器。【b53】渲染层动态打标：拼页内 run 文本、命中打 NOTEREF+UNDERLINE 点击弹想法。",
     "【b57 诊断增强版】b56 拍屏确认：装饰确实执行（DEC FRAME），但 reader_marks_load 返回 false（DEC load_fail），即没读到划线。b56 诊断缺陷：每帧 reset 了显示 buffer 但 s_loaded 命中直接返回不写详情，屏幕只剩 FRAME+load_fail。b57 修：diag_reset 连 s_loaded 一起清，保证每帧完整写 LOAD 详情；read_book_id 加 WRID open/got 诊断；buffer 加大到 4096，label 只显示最后 10 行。拍屏即可看到 .wrid 与缓存路径，一次定死是无书号还是无缓存。【b56 屏幕诊断版】b54/b55 真机仍无划线，且连 marks_diag.log 都不产生；读卡器（J 盘容量 0）与串口都取不到日志。b56 只改 books.so：reader_marks 的 rm_diag 同时把诊断行攒进内存 buffer；frame_render 每个新帧 reset + 打 FRAME 标记后调 decorate_marks；ui_bind 把 buffer 画成书页顶部的 lv_label（一定执行）。打开微信书后拍屏即可一次定死断点。这是诊断版，定位后即去除 label 出正式版。【b55 章号根治版】去掉 spine==UINT32_MAX 提前返回，扫描 notes/<bookid>/ 下全部 ch_*.bin 载入划线，章号只用于优先尝试，命中靠页内文本与划线原文匹配（0.5.1 mark_find 算法），wn_ 目标用缓存文件真实章号。【b54 根治版】辰读书架点书打开前写 <epub>.wrid，老书即时生效；彻底删除自研阅读器与 EPUB 注入器；链路关键点写 /sdcard/.chenrd/marks_diag.log（最多 128 行）。【b53】渲染层动态打标：读 .wrid+WRN2 缓存、拼页内 run 文本、命中打 NOTEREF+UNDERLINE 点击弹想法。",
     "【b56 屏幕诊断版】b54/b55 真机仍无划线，且连 marks_diag.log 都不产生；读卡器（J 盘容量 0）与串口都取不到日志。b56 只改 books.so：reader_marks 的 rm_diag 同时把诊断行攒进内存 buffer；frame_render 每个新帧 reset + 打 FRAME 标记后调 decorate_marks；ui_bind 把 buffer 画成书页顶部的 lv_label（一定执行）。打开微信书后拍屏即可一次定死断点。这是诊断版，定位后即去除 label 出正式版。【b55 章号根治版】去掉 spine==UINT32_MAX 提前返回，扫描 notes/<bookid>/ 下全部 ch_*.bin 载入划线，章号只用于优先尝试，命中靠页内文本与划线原文匹配（0.5.1 mark_find 算法），wn_ 目标用缓存文件真实章号。【b54 根治版】辰读书架点书打开前写 <epub>.wrid，老书即时生效；彻底删除自研阅读器与 EPUB 注入器；链路关键点写 /sdcard/.chenrd/marks_diag.log（最多 128 行）。【b53】渲染层动态打标：读 .wrid+WRN2 缓存、拼页内 run 文本、命中打 NOTEREF+UNDERLINE 点击弹想法。",
@@ -78,7 +79,7 @@
     "fs_root.bin": {
       "size": 4587520,
       "address": "0x12b60000",
-      "sha256": "b231edcd6065e2d7cb3db83e62c71fccf2fe479bf07cab467b724b4f79cd98fa"
+      "sha256": "480ec8a83498804289eab479186f48c47731acd52a2e10012829fb857af448de"
     },
     "epd_waveform.bin": {
       "size": 253544,
@@ -86,6 +87,6 @@
       "sha256": "2aaedd965ebd1092026b3235e2b204aa615ef1d33e1743f01c367cf68657d46d"
     }
   },
-  "package_sha256": "84c38d8d118a659811b37387210c27bae950eb96a38479fe017dcb69f4081edc",
-  "package_size": 10943077
+  "package_sha256": "595bf79d5efcb1f76d5ccb7041bcee347a0d37b28b03449e2b7454452e229397",
+  "package_size": 10943572
 }
