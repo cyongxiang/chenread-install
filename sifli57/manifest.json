@@ -3,15 +3,16 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b61",
+  "version": "0.5.1-sifli57-b62",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-06T00:20:13+08:00",
-  "package": "chenread-0.5.1-sifli57-b61.zip",
+  "updated_at": "2026-12-06T00:42:56+08:00",
+  "package": "chenread-0.5.1-sifli57-b62.zip",
   "notes": [
+    "【b62 缓存 FD 修复】b61 拍屏 st=4/3/6、oe=-12：路径正确但 open() 全局 fd 表满。b62 用 DFS 局部 struct dfs_fd 读写缓存和想法弹窗，不占全局 fd；目录仍用 libc opendir（宿主解析，不进 books.so 导入表）。",
     "【b61 缓存文件 open 全失败修复】b60 拍屏 files=4/3/6 但 open=4/3/6、head=0：目录能列、文件全打不开。b61 收集章号后先 closedir 再 open，open 显式第三参 0；books.so 导入表无 fread/fseek，仍用 open/read/lseek；新增 oe=errno、st=stat 成功数。",
     "【b60 划线缓存读取修复】b59 拍屏 files=4/3/6 但 loaded=0，说明缓存文件名已找到，断点在读头/校验：POSIX read 改读满循环（跨簇短读不再整章丢弃），兼容 v3-v5 骨架布局，逐文件汇总 open/head/magic/ver/zero/skel 失败数；屏幕诊断可直接定位下一步。",
     "【b59 划线扫描致命 bug 修复】b58 拍屏只有 DEC FRAME/load_fail，根因是全书扫描判断缓存文件名时把 ch_000000.bin 的 13 字节写成 12，所有 WRN2 章缓存被过滤，划线数永远为 0。b59 改回 13；诊断保留 LOAD/WRID 行并新增 LOAD scan files/loaded/marks 摘要，便于确认缓存到底读没读到。",
@@ -81,7 +82,7 @@
     "fs_root.bin": {
       "size": 4587520,
       "address": "0x12b60000",
-      "sha256": "631ba0d554dc4d6fd775a4952994d83d4962ffdc45e914cf2e80fc88aca6e3f1"
+      "sha256": "16863cc53fc0bf7d14175c204f0d19623ef5cef1323221283a09bc96c3b77c7c"
     },
     "epd_waveform.bin": {
       "size": 253544,
@@ -89,6 +90,6 @@
       "sha256": "2aaedd965ebd1092026b3235e2b204aa615ef1d33e1743f01c367cf68657d46d"
     }
   },
-  "package_sha256": "b574e5116cd7a73e6975268fc409637ce1f868f9a2471c797033bac1dceed302",
-  "package_size": 10944444
+  "package_sha256": "6396de0e06a74e3264a57873eac21a14595a452fa888abf65a5cd75399239eee",
+  "package_size": 10944608
 }
