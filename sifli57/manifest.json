@@ -3,15 +3,16 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b63",
+  "version": "0.5.1-sifli57-b64",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-06T14:58:14+08:00",
-  "package": "chenread-0.5.1-sifli57-b63.zip",
+  "updated_at": "2026-12-07T09:13:40+08:00",
+  "package": "chenread-0.5.1-sifli57-b64.zip",
   "notes": [
+    "【b64 三通道文件访问】b63 真机：stat 成功、opendir 成功，但 dfs_file_open 一律返回 -12（RT-Thread 全局 fd 表满 / 系统堆耗尽 / storage owned 池满三选一）。b64 改为三通道依次尝试（DFS 局部 fd → storage_file_owned_open → POSIX open），谁通用谁，并记录每级失败码与堆余量（PROBE heap64），一次定位根因。",
     "【b63 划线链路重写】修掉 4 个断点：① target 补 '#' 前缀（弹窗原来永远打不开）；② 书号三级解析（.wrid → shelf.bin 反查 → 全目录兜底），拿到书号后按 spine 精确开 ch_%06u.bin，不再全书扫描被 64 条上限挤掉；③ 匹配支持跨页长划线（前后缀命中 + 整页被覆盖）；④ 下载完成即写 <epub>.wrid，官方 books 打开也有书号。",
     "【b62 缓存 FD 修复】b61 拍屏 st=4/3/6、oe=-12：路径正确但 open() 全局 fd 表满。b62 用 DFS 局部 struct dfs_fd 读写缓存和想法弹窗，不占全局 fd；目录仍用 libc opendir（宿主解析，不进 books.so 导入表）。",
     "【b61 缓存文件 open 全失败修复】b60 拍屏 files=4/3/6 但 open=4/3/6、head=0：目录能列、文件全打不开。b61 收集章号后先 closedir 再 open，open 显式第三参 0；books.so 导入表无 fread/fseek，仍用 open/read/lseek；新增 oe=errno、st=stat 成功数。",
@@ -83,7 +84,7 @@
     "fs_root.bin": {
       "size": 4587520,
       "address": "0x12b60000",
-      "sha256": "7b92962da6ad5b5528cd693adec89c259ac59b73a0fc5bb0014c01fc795fd25b"
+      "sha256": "a6eb50ea4f0511e1f622357e231bd4abb364d6969dce6fcea70d6bf4733a130d"
     },
     "epd_waveform.bin": {
       "size": 253544,
@@ -91,6 +92,6 @@
       "sha256": "2aaedd965ebd1092026b3235e2b204aa615ef1d33e1743f01c367cf68657d46d"
     }
   },
-  "package_sha256": "f2681e175d087068c69bfcc774e921cdec809a70559719150d23de9a2ff81f3c",
-  "package_size": 10947348
+  "package_sha256": "ad2093874272ab56fb63da9e4182d3e6baaa3883a29a31d82b426e73d6ace56b",
+  "package_size": 10948296
 }
