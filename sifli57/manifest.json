@@ -3,15 +3,16 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b66",
+  "version": "0.5.1-sifli57-b67",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-07T11:17:41+08:00",
-  "package": "chenread-0.5.1-sifli57-b66.zip",
+  "updated_at": "2026-12-07T11:41:17+08:00",
+  "package": "chenread-0.5.1-sifli57-b67.zip",
   "notes": [
+    "【b67 虚线 + 想法弹窗】b65 真机显示 PUMP 已生效但 FOP 三通道仍全部 -12，而 rt_malloc(64) 成功——系统堆拿不到 FatFS 的 FIL（约 600B，含 512B 扇区缓冲）。唯一被证明 open() 稳定成功的时机是打开 EPUB 文档阶段。b66 在该阶段把所有章缓存原始字节一次读进 PSRAM 私有堆（lv_malloc），渲染期只做内存解析、零 open；b67 修复两处收尾：划线改画 3 亮/5 暗点线（与 0.5.1 一致），想法弹窗改用同一块 PSRAM 预读数据，不再二次 open。",
     "【b66 划线预读进 PSRAM】b65 真机显示 PUMP 已生效但 FOP 三通道仍全部 -12，而 rt_malloc(64) 成功——系统堆拿不到 FatFS 的 FIL（约 600B，含 512B 扇区缓冲）。唯一被证明 open() 稳定成功的时机是打开 EPUB 文档阶段。b66 在该阶段把所有章缓存原始字节一次读进 PSRAM 私有堆（lv_malloc），渲染期只做内存解析、零 open；并新增 heap600 探针与 PRELOAD/PUMP 诊断保留。",
     "【b65 划线读盘移出渲染帧】b61~b64 连续 -12 的根因定位完成：RT-Thread 的 -12 只可能来自 rt_calloc/rt_malloc/rt_strdup 分配失败或 32 槽全局 fd 表满，elm 驱动没有 -12 映射，所以既不是路径错也不是文件不存在。官方阅读器读 EPUB 从不失败是因为它读在章节解析阶段，而我们的划线加载读在渲染帧内存峰值处。b65 把读盘搬到 frame_prepare() 开头，并按页文本指纹重新筛选划线（同章翻页也能刷新），同时修复 b64 诊断被自身 reset 抹掉的缺陷。",
     "【b64 三通道文件访问】b63 真机：stat 成功、opendir 成功，但 dfs_file_open 一律返回 -12（RT-Thread 全局 fd 表满 / 系统堆耗尽 / storage owned 池满三选一）。b64 改为三通道依次尝试（DFS 局部 fd → storage_file_owned_open → POSIX open），谁通用谁，并记录每级失败码与堆余量（PROBE heap64），一次定位根因。",
@@ -86,7 +87,7 @@
     "fs_root.bin": {
       "size": 4587520,
       "address": "0x12b60000",
-      "sha256": "43cbb9993851e6f7a9451272fa2319791e722e324f47a2e2cc05b93edadbaedb"
+      "sha256": "ee92107d89e2318379bf58245db31bf8da322a5b4c43058d31b4192a29b32c64"
     },
     "epd_waveform.bin": {
       "size": 253544,
@@ -94,6 +95,6 @@
       "sha256": "2aaedd965ebd1092026b3235e2b204aa615ef1d33e1743f01c367cf68657d46d"
     }
   },
-  "package_sha256": "6a039a2df0c9140581fc1791b4528abca87b3034014b22d8f1277e59033605e2",
-  "package_size": 10950148
+  "package_sha256": "2133d0a681626f4fd3fec9e2bd26e2322654130864519b1e6ec7dbc86f1dc742",
+  "package_size": 10950360
 }
