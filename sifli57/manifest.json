@@ -3,15 +3,16 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.5.1",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b65",
+  "version": "0.5.1-sifli57-b66",
   "chenread_version": "0.5.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-07T10:53:45+08:00",
-  "package": "chenread-0.5.1-sifli57-b65.zip",
+  "updated_at": "2026-12-07T11:17:41+08:00",
+  "package": "chenread-0.5.1-sifli57-b66.zip",
   "notes": [
+    "【b66 划线预读进 PSRAM】b65 真机显示 PUMP 已生效但 FOP 三通道仍全部 -12，而 rt_malloc(64) 成功——系统堆拿不到 FatFS 的 FIL（约 600B，含 512B 扇区缓冲）。唯一被证明 open() 稳定成功的时机是打开 EPUB 文档阶段。b66 在该阶段把所有章缓存原始字节一次读进 PSRAM 私有堆（lv_malloc），渲染期只做内存解析、零 open；并新增 heap600 探针与 PRELOAD/PUMP 诊断保留。",
     "【b65 划线读盘移出渲染帧】b61~b64 连续 -12 的根因定位完成：RT-Thread 的 -12 只可能来自 rt_calloc/rt_malloc/rt_strdup 分配失败或 32 槽全局 fd 表满，elm 驱动没有 -12 映射，所以既不是路径错也不是文件不存在。官方阅读器读 EPUB 从不失败是因为它读在章节解析阶段，而我们的划线加载读在渲染帧内存峰值处。b65 把读盘搬到 frame_prepare() 开头，并按页文本指纹重新筛选划线（同章翻页也能刷新），同时修复 b64 诊断被自身 reset 抹掉的缺陷。",
     "【b64 三通道文件访问】b63 真机：stat 成功、opendir 成功，但 dfs_file_open 一律返回 -12（RT-Thread 全局 fd 表满 / 系统堆耗尽 / storage owned 池满三选一）。b64 改为三通道依次尝试（DFS 局部 fd → storage_file_owned_open → POSIX open），谁通用谁，并记录每级失败码与堆余量（PROBE heap64），一次定位根因。",
     "【b63 划线链路重写】修掉 4 个断点：① target 补 '#' 前缀（弹窗原来永远打不开）；② 书号三级解析（.wrid → shelf.bin 反查 → 全目录兜底），拿到书号后按 spine 精确开 ch_%06u.bin，不再全书扫描被 64 条上限挤掉；③ 匹配支持跨页长划线（前后缀命中 + 整页被覆盖）；④ 下载完成即写 <epub>.wrid，官方 books 打开也有书号。",
@@ -85,7 +86,7 @@
     "fs_root.bin": {
       "size": 4587520,
       "address": "0x12b60000",
-      "sha256": "9ff5ff195727ffb920a47b3c4563d2abc46fe8599e9c2e7d420532e3d78687d1"
+      "sha256": "43cbb9993851e6f7a9451272fa2319791e722e324f47a2e2cc05b93edadbaedb"
     },
     "epd_waveform.bin": {
       "size": 253544,
@@ -93,6 +94,6 @@
       "sha256": "2aaedd965ebd1092026b3235e2b204aa615ef1d33e1743f01c367cf68657d46d"
     }
   },
-  "package_sha256": "1c3d10787e2dd025bf479a11418e324b44566971235a548e4450924c34ba1f09",
-  "package_size": 10949036
+  "package_sha256": "6a039a2df0c9140581fc1791b4528abca87b3034014b22d8f1277e59033605e2",
+  "package_size": 10950148
 }
