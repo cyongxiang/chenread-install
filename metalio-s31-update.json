@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "version": "0.5.1-metalio-s31",
+  "version": "0.5.2-metalio-s31",
   "project": "Chenread_Metalio_S31",
   "board": "Metalio-EINK4-Plus-S31",
   "layout": "chenread-metalio-s31-single-8m-v2",
   "minimum_base_version": "0.4.7-metalio-s31",
-  "url": "https://chenread.pages.dev/Metalio-S31-update-0.5.1-metalio-s31.bin",
-  "size": 5500032,
-  "sha256": "4a9ff65018c5c56c55c41fe21122ee7f575313c0821d501efd785bb875f982d7",
-  "notes": "ChenRead 0.5.1-metalio-s31：已修复同步问题（回退有问题的第 2 轮）。\n2026-11-28：\n1. 修复：撤销第 2 轮加回的「服务端配置 /web/getConfig」与「批量补报」，这两项使内部内存不足（error=10）/写卡失败（error=6），导致书架无法同步、会话误报过期。\n2. 本版 = 0.5.0 稳定同步路径 + 第 1 轮 durable 阅读账本（已实测书架同步正常）。\n3. 时长与进度同步照常工作：读满 5 分钟自动上报进度+时长，回执确认才扣账，失败保留自动重试，会话过期用 rt 自动续期，掉电不丢——均无需手动操作。\n4. 点「同步书架」后台自动复用/连接已有 WiFi 直接同步，全程不跳 WiFi 配网页。\n5. 升级不擦除数据，登录态、WiFi 密码、阅读进度与笔记全部保留。"
+  "url": "https://chenread.pages.dev/Metalio-S31-update-0.5.2-metalio-s31.bin",
+  "size": 5385632,
+  "sha256": "2dd559c9c3bea375744191782ba0ffcd9cd6e3ba67500037b2a20858650f03c4",
+  "notes": "ChenRead 0.5.2-metalio-s31：恢复自有脚注圈圈/气泡卡 + 修复休眠后进书字体回退。\n2026-12-11：\n1. 恢复用户自有 chenread 脚注文件（book_footnote_*）：阅读中重新显示注释圆形标记与气泡卡；通过适配层把上游内联脚注投影到自有脚注层，不影响微信读书划线/想法链路。\n2. 修复：长时间休眠后再进书变回原装字体、必须重启才恢复的问题；现在深睡恢复保留用户已选字体，只有真正异常复位才回退内建字体。\n3. 定向合并上游 metalio 更新（保留全部 [CHENREAD] 定制）。\n4. 升级不擦除数据，登录态、WiFi 密码、阅读进度与笔记全部保留。"
 }
