@@ -14,8 +14,8 @@
     },
     "firmware.bin": {
       "asset": "chenread-metalio47-0.5.2-metalio-s31-firmware.bin",
-      "size": 5500032,
-      "sha256": "ec13883ee1207754d6114a93ba6add466402f531c2a880568ae0b31461b8fad5"
+      "size": 5500688,
+      "sha256": "3516d458a8159ee4852812b88bebfb6040bee3c51d7ced263605db04eb9546ec"
     },
     "ota_data_initial.bin": {
       "asset": "chenread-metalio47-0.5.2-metalio-s31-ota_data_initial.bin",
