@@ -1,24 +1,24 @@
 {
   "schema": 1,
-  "tag": "metalio-s31-v0.5.2-metalio-s31",
+  "tag": "metalio-s31-v0.6.0-metalio-s31",
   "files": {
     "bootloader.bin": {
-      "asset": "chenread-metalio47-0.5.2-metalio-s31-bootloader.bin",
+      "asset": "chenread-metalio47-0.6.0-metalio-s31-bootloader.bin",
       "size": 22448,
       "sha256": "e4bed9bca2d6d59dd8b9373ad45e48dc88a78b76313530355cb1804b339be85b"
     },
     "partitions.bin": {
-      "asset": "chenread-metalio47-0.5.2-metalio-s31-partitions.bin",
+      "asset": "chenread-metalio47-0.6.0-metalio-s31-partitions.bin",
       "size": 3072,
       "sha256": "1656eb8fe2d10e4715b5bddd20d59e3a35eaed6d1ab408f70caa57ac2bc7455f"
     },
     "firmware.bin": {
-      "asset": "chenread-metalio47-0.5.2-metalio-s31-firmware.bin",
-      "size": 5502720,
-      "sha256": "a030d877c66ecfbe54a99c1cac387928a57a08af90a443164b203af00d5f9f91"
+      "asset": "chenread-metalio47-0.6.0-metalio-s31-firmware.bin",
+      "size": 5542096,
+      "sha256": "313019ae4ad8a80547fe946c8f450de4f7c511f62111b4da9dbb0fee21af93e6"
     },
     "ota_data_initial.bin": {
-      "asset": "chenread-metalio47-0.5.2-metalio-s31-ota_data_initial.bin",
+      "asset": "chenread-metalio47-0.6.0-metalio-s31-ota_data_initial.bin",
       "size": 8192,
       "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
     }
