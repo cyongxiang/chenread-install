@@ -5,7 +5,7 @@
   "project": "Chenread_Metalio_S31",
   "new_install_prompt_erase": true,
   "requires_bootloader_update": false,
-  "updated_at": "2026-12-17T14:14:21+08:00",
+  "updated_at": "2026-12-17T15:11:50+08:00",
   "builds": [
     {
       "chipFamily": "ESP32-S31",
@@ -25,8 +25,8 @@
         {
           "path": "firmware.bin",
           "offset": 65536,
-          "size": 5542096,
-          "sha256": "313019ae4ad8a80547fe946c8f450de4f7c511f62111b4da9dbb0fee21af93e6"
+          "size": 5541728,
+          "sha256": "c6489db084c59f791aec197a986829dc0bb8051bed0cbd228e875b40e8e27144"
         },
         {
           "path": "ota_data_initial.bin",

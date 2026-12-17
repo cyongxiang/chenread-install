@@ -17,8 +17,8 @@
           "sha256": "1656eb8fe2d10e4715b5bddd20d59e3a35eaed6d1ab408f70caa57ac2bc7455f"
         },
         "firmware.bin": {
-          "size": 5542096,
-          "sha256": "313019ae4ad8a80547fe946c8f450de4f7c511f62111b4da9dbb0fee21af93e6"
+          "size": 5541728,
+          "sha256": "c6489db084c59f791aec197a986829dc0bb8051bed0cbd228e875b40e8e27144"
         },
         "ota_data_initial.bin": {
           "size": 8192,
