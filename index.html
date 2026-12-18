@@ -72,7 +72,13 @@
   <div class="install-grid">
     <article class="install-card"><span class="card-number">01 / USB</span><h3>连接电脑，网页刷机</h3><p>适合第一次安装、修复系统或切换历史版本。<br>用数据线连接墨水屏，按提示选择设备。</p><div class="install-action"><esp-web-install-button id="flash-installer" hidden manifest="./manifest.json"><button slot="activate" class="button primary" type="button">连接墨水屏，开始刷机</button></esp-web-install-button><button id="metalio-installer" class="button primary" type="button" hidden>连接 Metalio，开始刷机</button><div id="flash-help" class="browser-help"><strong id="flash-help-title">正在加载刷机按钮…</strong><p>请在电脑上使用 Chrome 或 Edge，通过 HTTPS 或本地预览地址打开此页。</p></div></div><a id="usb-package-download" class="text-link" hidden>下载全量包（USB）ZIP ↓</a><p class="card-footnote" id="usb-instructions">安装时保留数据：不要勾选「擦除设备」。<br>无法连接时，先在「设置 → 升级和恢复」进入 BOOT 模式。</p><a id="usb-guide" href="./manual/#first-use" class="text-link">查看完整刷机步骤 <span aria-hidden="true">→</span></a></article>
     <article class="install-card" id="pico-tf-card"><span class="card-number">02 / TF CARD</span><h3>TF 卡升级包</h3><p>已安装兼容基础包？把升级文件放进 TF 卡根目录，<br>在墨水屏的「升级和恢复」中开始升级。</p><div class="install-action"><a class="button secondary" id="bin-download" hidden download="Pico-update.bin">下载 TF 卡升级 Bin</a><a id="tf-package-download" class="text-link" hidden>下载 TF 卡升级包 ZIP ↓</a></div><a class="text-link archive-bin" id="rc88-bin-download" href="./Pico-update-0.3.3-rc88.bin" download="Pico-update.bin">下载 rc88 正式版 Bin <img src="./assets/icons/download.svg" width="18" height="18" alt=""></a><p class="card-footnote" id="tf-instructions">文件名保持 <code>Pico-update.bin</code>，以兼容已有固件。<br>这是应用升级包，不能作为完整包刷到地址 0。</p><a id="tf-guide" href="./manual/#update" class="text-link">查看升级与兼容说明 <span aria-hidden="true">→</span></a></article>
-    <article class="install-card" id="sifli-card" hidden><span class="card-number">01 / WEB FLASH</span><h3>浏览器在线刷机</h3><p>本站已内置思澈官方 Web Flasher，并补上 ROM DFU 直连 + DTR 调试帧双路径兜底、<br>烧录后自动复位与启动日志抓取。<br>固件包自动载入，全程在本站完成，不跳转外部网站。</p><div class="install-action"><a class="button primary" id="sifli-flash" target="_blank" rel="noopener">打开在线烧录器 ↗</a><a class="button secondary" id="sifli-package-download" download>下载完整固件包 ZIP ↓</a></div><p class="card-footnote">请在电脑 Chrome / Edge 打开，用数据线连接开发板 USB 口。烧录器会先尝试 ROM DFU 直连（无需按键），失败自动退回 DTR 调试帧。首刷请勾选「整片擦除」。若状态栏没有出现「尝试 ROM DFU 直连…」，说明页面缓存了旧版，请换无痕窗口打开。</p><a class="text-link" href="./tools/sftool/index.html" target="_blank" rel="noopener">打开独立烧录器页面 <span aria-hidden="true">→</span></a></article>
+    <article class="install-card" id="pico-060-card" hidden>
+    <span class="card-number">NEW / 测试版</span><h3>chenread 0.6.0-pico（上游新基座）</h3>
+    <p>微信读书 / Anki / 划线笔记移植 · rescue 分区布局。<br>尚未真机实测，建议备用机先验证；从旧版升级需整片擦除（会清登录态与 WiFi）。</p>
+    <div class="install-action"><a class="button secondary" href="./pico-060/">进入 0.6.0 刷机页 →</a></div>
+    <p class="card-footnote">独立刷机页 · 6 段完整镜像（含 rescue 维护固件 + 字体分区）· ESP32-S3 / 16MB。</p>
+  </article>
+  <article class="install-card" id="sifli-card" hidden><span class="card-number">01 / WEB FLASH</span><h3>浏览器在线刷机</h3><p>本站已内置思澈官方 Web Flasher，并补上 ROM DFU 直连 + DTR 调试帧双路径兜底、<br>烧录后自动复位与启动日志抓取。<br>固件包自动载入，全程在本站完成，不跳转外部网站。</p><div class="install-action"><a class="button primary" id="sifli-flash" target="_blank" rel="noopener">打开在线烧录器 ↗</a><a class="button secondary" id="sifli-package-download" download>下载完整固件包 ZIP ↓</a></div><p class="card-footnote">请在电脑 Chrome / Edge 打开，用数据线连接开发板 USB 口。烧录器会先尝试 ROM DFU 直连（无需按键），失败自动退回 DTR 调试帧。首刷请勾选「整片擦除」。若状态栏没有出现「尝试 ROM DFU 直连…」，说明页面缓存了旧版，请换无痕窗口打开。</p><a class="text-link" href="./tools/sftool/index.html" target="_blank" rel="noopener">打开独立烧录器页面 <span aria-hidden="true">→</span></a></article>
   </div>
   <aside class="ota-guide" aria-labelledby="ota-guide-title"><span class="card-number">03 / ONLINE UPDATE</span><div><h3 id="ota-guide-title">下一次，在设备上更新。</h3><p id="ota-instructions">连接 Wi-Fi，在「设置 → 系统升级」检查更新。下载优先使用 GitHub Pages，官网作为备用来源。</p></div><span class="ota-source">GitHub 优先 ↗</span></aside>
   <p class="card-footnote">每次保留上一正式版，可在版本菜单选择历史版刷机或下载。同时提供 USB 全量包和 TF 卡升级包。全量包包含引导程序、分区表与应用；升级包用于已有兼容系统的日常升级。</p>
@@ -85,6 +91,16 @@
   <details><summary>刷完之后，书籍和字体从哪里来？</summary><p>固件不附带书籍与额外字体。将有权使用的 EPUB、TXT 和字体文件放入 TF 卡，或通过 WiFi、热点、USB 传输。推荐书籍放 books 文件夹，字体放 fonts 文件夹。</p></details>
   <details><summary>保存配置，会一起保存书籍文件吗？</summary><p>配置备份保存设置和阅读数据，包括进度、阅读时长、书签、收藏、资料卡、签名与网络设置。书籍、字体、头像和壁纸等文件仍需单独保留在 TF 卡上。</p></details>
 </div></section>
+  <script>
+  (function(){
+    var card=document.getElementById("pico-060-card");
+    if(!card)return;
+    function sync(){var r=document.querySelector('input[name="flash-device"]:checked');card.hidden=!(r&&r.value==="pico");}
+    var picker=document.getElementById("device-picker");
+    if(picker)picker.addEventListener("change",sync);
+    sync();
+  })();
+  </script>
 </main>
 <footer class="site-footer"><div class="wrap footer-top"><a class="wordmark" href="./index.html">chenread<span>.</span></a><p>一个为墨水屏做的阅读界面。<br>BY CHEN / KEEP READING.</p><div><a href="https://github.com/wegooo-cell/read-pico-reader" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/wegooo-cell/read-pico-reader/releases" target="_blank" rel="noopener">正式版 Releases ↗</a><a href="./notices.html">开源许可</a></div></div><div class="wrap footer-bottom"><span>适用小纸 Pico / Metalio EINK 4 Plus · 第三方阅读固件</span><span>© 2026 chenread</span></div><p class="wrap"><a href="https://chenread.pages.dev/">chenread 官网</a> · <a href="https://wegooo-cell.github.io/read-pico-reader/">GitHub 刷机入口</a> · <a href="https://github.com/wegooo-cell/read-pico-reader/releases">正式固件 Releases</a></p></footer>
 <dialog id="screen-dialog" class="screen-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><strong id="dialog-title">界面预览</strong><button type="button" id="dialog-close" aria-label="关闭放大预览">关闭 ×</button></div><img id="dialog-image" alt="放大的界面预览"><p>展示示意，刷新效果以实机为准。</p></dialog>
