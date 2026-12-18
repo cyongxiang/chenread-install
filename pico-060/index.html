@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>chenread 0.6.0-pico 网页刷机</title>
+<style>
+  body{margin:0;font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#17191c;background:#fff}
+  .wrap{max-width:720px;margin:0 auto;padding:40px 24px 72px}
+  h1{font-size:28px;margin:0 0 8px}h2{font-size:18px;margin:28px 0 8px}
+  .sub{color:#656b75;margin:0 0 24px}
+  .card{border:1px solid #e3e6eb;border-radius:14px;padding:22px 24px;margin:18px 0}
+  .warn{border-color:#f0c36d;background:#fff9ec}
+  .danger{color:#b3261e;font-weight:600}
+  code{background:#f1f3f7;padding:2px 6px;border-radius:5px}
+  esp-web-install-button button{font:16px/1 inherit;padding:12px 26px;border:0;border-radius:9999px;background:#17191c;color:#fff;cursor:pointer}
+  ul{padding-left:22px}li{margin:6px 0}
+  a{color:#275bc6}
+</style>
+<script type="module" src="../vendor/web/install-button.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <h1>chenread 0.6.0-pico</h1>
+  <p class="sub">上游 20261217 基座 · 微信读书 / Anki / 划线笔记子系统 · rescue 维护分区布局</p>
+
+  <div class="card">
+    <h2>网页刷机</h2>
+    <p>用电脑 Chrome 或 Edge 打开本页，数据线连接小纸 Pico 后点击下方按钮。</p>
+    <esp-web-install-button manifest="./manifest.json">
+      <button slot="activate" type="button">连接小纸 Pico，刷入 0.6.0</button>
+    </esp-web-install-button>
+    <p style="color:#656b75;font-size:14px">固件 <code>0.6.0</code> · 6 段镜像（含 rescue 维护固件 + 主程序 + 字体分区）· ESP32-S3 / 16MB。</p>
+  </div>
+
+  <div class="card warn">
+    <h2>升级前必读</h2>
+    <ul>
+      <li class="danger">本版是全新 rescue 分区布局，与 0.4.8 及更早的四段布局不同。刷机时请勾选「擦除设备」整片写入，否则新旧分区残留会冲突。</li>
+      <li>整片擦除会清除机身设置、WiFi 密码和微信读书登录态，刷完需要重新扫码登录、重新连 WiFi。</li>
+      <li>刷入后首次开机进入维护模式（rescue），随后自动引导进主程序。</li>
+      <li>本版为微信读书 / Anki 移植到新基座的本地测试包，已在编译层验证，尚未经真机 + 微信账号实测；建议先在备用设备确认翻页、微信书架同步与 Anki 正常后再用于主力机。</li>
+    </ul>
+  </div>
+
+  <p><a href="../">← 返回固件发布站首页</a></p>
+</div>
+</body>
+</html>

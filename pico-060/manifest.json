@@ -1,0 +1,48 @@
+{
+  "name": "chenread 0.6.0-pico",
+  "version": "0.6.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "bootloader.bin",
+          "offset": 0,
+          "size": 20048,
+          "sha256": "b6bf750e6646ad2475ee56e3c60898fe73b75031d595da4a05f8bfbc5a42807e"
+        },
+        {
+          "path": "partitions.bin",
+          "offset": 32768,
+          "size": 3072,
+          "sha256": "267648279415c0dcc5dfd446c3bc42c04e99ac80c872f59309721dd9c62440cf"
+        },
+        {
+          "path": "maintenance-boot.bin",
+          "offset": 61440,
+          "size": 8192,
+          "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+        },
+        {
+          "path": "rescue.bin",
+          "offset": 131072,
+          "size": 1072816,
+          "sha256": "875d23ccfd1c14c71c5700d062d24a0c13cdf3cd10f31836786bab7003fe0d55"
+        },
+        {
+          "path": "Pico-update.bin",
+          "offset": 1703936,
+          "size": 4482464,
+          "sha256": "cf44ed9bd9531ad39cc5d07a6894a04b67c535b30ce5ea4257651a6f87f2df9f"
+        },
+        {
+          "path": "initialize-font.bin",
+          "offset": 9437184,
+          "size": 7340032,
+          "sha256": "17a0b2007d7d2b63b065904a3ced14cc1a0c3b104eadfcca65ccf80c8dfac7d9"
+        }
+      ]
+    }
+  ]
+}
