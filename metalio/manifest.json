@@ -5,7 +5,7 @@
   "project": "Chenread_Metalio_S31",
   "new_install_prompt_erase": true,
   "requires_bootloader_update": false,
-  "updated_at": "2026-12-19T18:30:05+08:00",
+  "updated_at": "2026-12-19T18:31:01+08:00",
   "builds": [
     {
       "chipFamily": "ESP32-S31",
