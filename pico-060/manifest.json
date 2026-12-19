@@ -33,8 +33,8 @@
         {
           "path": "Pico-update.bin",
           "offset": 1703936,
-          "size": 4501856,
-          "sha256": "ebcf839622248a0a92516193056fc891e7ce481507dafc51834c0281adbcbc41"
+          "size": 4501872,
+          "sha256": "34c119cbb5887fd8c0f4d0bba78fc1d4b09bd824c2f96c49ca57c3c32e6c8933"
         },
         {
           "path": "initialize-font.bin",
