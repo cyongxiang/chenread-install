@@ -1,17 +1,19 @@
 {
   "schema": 1,
   "name": "ChenRead 思澈版",
-  "display_name": "思澈 0.5.1",
+  "display_name": "思澈 0.6.1-alpha",
   "product": "sifli57",
-  "version": "0.5.1-sifli57-b74",
-  "chenread_version": "0.5.1",
+  "version": "0.6.1-alpha.14",
+  "chenread_version": "0.6.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-08T08:26:01+08:00",
-  "package": "chenread-0.5.1-sifli57-b74.zip",
+  "updated_at": "2026-12-20T21:32:16+08:00",
+  "package": "chenread-0.6.1-alpha.14-sifli57.zip",
   "notes": [
+    "【alpha.14 · 官方 rc.2 新基座】全部吸收官方 v0.6.0-rc.2（93dd480..1e3f58f，16 提交/252 文件，含 OOBE 向导/中英双语/HTTP TLS 会话复用/epd_activity_work 嵌套 credit 修复/Wi-Fi 稳定性修复），微信读书与划线想法作为适配层移植到新基座。⚠ 这是全新基座，分区地址与 0.5.1-b75 不同（ER_IROM2=0x123d8000、acpu=0x12a36000），刷机包不通用，必须用本包全量 8 分区烧录；不能用 b75 的保留数据脚本。功耗/休眠/睡眠已回退官方原样。",
+    "【b75 取证版·划线照 0.5.1 重做】改用整章文本定位：读微信 chapters/xxxxxx.xhtml 去标签后在整章纯文本上 mark_find 定位每条划线，与当前页区间求交，跨页/章边界划线不再漏。划线池 12KB/160 条 → PSRAM 256KB/2048 条，按整章全量装载（不再按页裁掉跨页划线）。诊断临时打开（只写 TF 卡 marks_diag.log、不上面板），请翻到漏线的章节后按说明取日志。",
     "【b74 划线识别与排版】修复后续章节没有划线：宽搜从全书一次改为每个章节各自记录映射，映射表 64→256，单章缓存预读上限 128KB→256KB，pump 阶段按需补读当前章（池满即淘汰重建），解决 spine 与微信 TOC 章号偏移导致的「第一章有、后面没有、再往后零星」；弹窗正文宽度改为卡片左右对称，消除右侧空白、文字填满。",
     "【b73 稳定性与手感】修复点击无想法划线（如版权页）偶发死机：合成划线链接独立命名空间，失败不再误入官方笔记下标，弹窗改由定时器延后创建并加重入保护；弹窗翻页改为按下/抬起统一判定，卡片与正文全部事件冒泡，滑动阈值减半、左右各 1/3 点按；修复弹窗正文行重叠与行尾孤立标点；书页顶部诊断日志与 SD 写盘均已关闭。",
     "【b72 弹窗收尾】在 b71 已验证的 0.5.1 样式基础上：每条想法之间画 1px 浅灰分隔线，作者行与正文分行；弹窗正文直接复用阅读页当前字体对象，字体/字号改动后下次开窗即跟随，并按真实字宽折行；翻页支持左/右 30% 点按、四向滑动和物理键，末页再翻收起。",
@@ -64,37 +66,37 @@
     "ftab.bin": {
       "size": 11288,
       "address": "0x12000000",
-      "sha256": "f0df7f52166b8de39789fafa24305e0a1d5c79e678ec7d3ed59a71b3792a879d"
+      "sha256": "373760970114818e7c5fa34d4ac404353f02be31d2b77b4c94a88979d1ef298a"
     },
     "bootloader.bin": {
-      "size": 40380,
+      "size": 40568,
       "address": "0x12010000",
-      "sha256": "3012c7c9d82fe3a3099aa4ad3dbd2ae83732c6f71953ade9a8816c659dfba1d6"
+      "sha256": "1ebec174f4a8a000812f11d3ca49d570744d70e9dd36a8853283d8215330a6e7"
     },
     "ER_IROM1.bin": {
-      "size": 3700712,
+      "size": 3814264,
       "address": "0x12020000",
-      "sha256": "f330b4bf24faf40cd0b6ab75deeded9f1b8eabbfd9d6f8cc0ed27ecab98d7957"
+      "sha256": "78536f09dd263ab9e1e5505a17e10de76530d1843b0a4ffad0d5d4cdcf3e9858"
     },
     "ER_IROM2.bin": {
-      "size": 6663392,
-      "address": "0x123c0000",
-      "sha256": "87cb84b35fa84bc1ca6833e05e91279339a1492880adaf71bea4a0a7ed684607"
+      "size": 6676402,
+      "address": "0x123d8000",
+      "sha256": "b7681af713dfa063acd961ee5222224de60e44a346438b7fa4c0beab01760195"
     },
     "acpu.bin": {
-      "size": 921768,
-      "address": "0x12a26000",
-      "sha256": "e6628714ca219441caf6f67e6619a55b08b7027cea13a392cd2f04e5f832f76c"
+      "size": 929172,
+      "address": "0x12a36000",
+      "sha256": "84ec283b866fc3914134e1baecd1416ddc6175660ba19768bb020d1058f2c1ab"
     },
     "dfu.bin": {
-      "size": 80824,
+      "size": 87720,
       "address": "0x12fc0000",
-      "sha256": "b558e11e8a6b73064f43135605546e79b5723c652120d3fee7010398a5cc7bd7"
+      "sha256": "cd81efa9f7ad00e04e520aa3c96f975e240c5fb208c55964fc5c0424b4550481"
     },
     "fs_root.bin": {
       "size": 4587520,
       "address": "0x12b60000",
-      "sha256": "1ea72baede8d21a833cfb1e298ab6fba802999408d56046335a6adcffaefd582"
+      "sha256": "1675203dcb7df8cae1772d3b6dbc5c1780b996bd147c34c7f98f2fc8f38548f8"
     },
     "epd_waveform.bin": {
       "size": 253544,
@@ -102,6 +104,6 @@
       "sha256": "2aaedd965ebd1092026b3235e2b204aa615ef1d33e1743f01c367cf68657d46d"
     }
   },
-  "package_sha256": "361e63227d687444023eb14e4ac286a9a9622bf16977715aa44ce9e6f5698959",
-  "package_size": 10952137
+  "package_sha256": "1fda4b1591539f33505026fe46eb3e45a006eb3dc2840bb33a7972e6ed687048",
+  "package_size": 11197743
 }
