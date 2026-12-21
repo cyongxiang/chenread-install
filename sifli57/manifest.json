@@ -3,15 +3,16 @@
   "name": "ChenRead 思澈版",
   "display_name": "思澈 0.6.1-alpha",
   "product": "sifli57",
-  "version": "0.6.1-alpha.14",
+  "version": "0.6.1-alpha.15",
   "chenread_version": "0.6.1",
   "board": "sf32lb57-epd-gyd7n6_hcpu",
   "chip": "SF32LB57",
   "memory": "nor",
   "flasher_url": "./tools/sftool/index.html",
-  "updated_at": "2026-12-20T21:32:16+08:00",
-  "package": "chenread-0.6.1-alpha.14-sifli57.zip",
+  "updated_at": "2026-12-21T08:47:54+08:00",
+  "package": "chenread-0.6.1-alpha.15-sifli57.zip",
   "notes": [
+    "【alpha.15 · 划线同源定位 + 二次打不开修复】① 划线想法改为同源定位（对标 Pico 0.6.0）：划线和排版共用 document 排版输入文本，逐句识别、跨页不漏；② 修复「拉取划线想法→回桌面→再进辰读提示应用打开失败」（对齐官方 books service 复用语义）。基于 alpha.14 官方 rc.2 新基座。⚠ 全新基座，分区地址与 0.5.1-b75 不同（ER_IROM2=0x123d8000、acpu=0x12a36000），必须用本包全量 8 分区烧录，不能用 b75 的保留数据脚本。",
     "【alpha.14 · 官方 rc.2 新基座】全部吸收官方 v0.6.0-rc.2（93dd480..1e3f58f，16 提交/252 文件，含 OOBE 向导/中英双语/HTTP TLS 会话复用/epd_activity_work 嵌套 credit 修复/Wi-Fi 稳定性修复），微信读书与划线想法作为适配层移植到新基座。⚠ 这是全新基座，分区地址与 0.5.1-b75 不同（ER_IROM2=0x123d8000、acpu=0x12a36000），刷机包不通用，必须用本包全量 8 分区烧录；不能用 b75 的保留数据脚本。功耗/休眠/睡眠已回退官方原样。",
     "【b75 取证版·划线照 0.5.1 重做】改用整章文本定位：读微信 chapters/xxxxxx.xhtml 去标签后在整章纯文本上 mark_find 定位每条划线，与当前页区间求交，跨页/章边界划线不再漏。划线池 12KB/160 条 → PSRAM 256KB/2048 条，按整章全量装载（不再按页裁掉跨页划线）。诊断临时打开（只写 TF 卡 marks_diag.log、不上面板），请翻到漏线的章节后按说明取日志。",
     "【b74 划线识别与排版】修复后续章节没有划线：宽搜从全书一次改为每个章节各自记录映射，映射表 64→256，单章缓存预读上限 128KB→256KB，pump 阶段按需补读当前章（池满即淘汰重建），解决 spine 与微信 TOC 章号偏移导致的「第一章有、后面没有、再往后零星」；弹窗正文宽度改为卡片左右对称，消除右侧空白、文字填满。",
@@ -96,7 +97,7 @@
     "fs_root.bin": {
       "size": 4587520,
       "address": "0x12b60000",
-      "sha256": "1675203dcb7df8cae1772d3b6dbc5c1780b996bd147c34c7f98f2fc8f38548f8"
+      "sha256": "59be095666467fcd83097b4836573d479d0cf36d64e03a5ce57f089cd7b8d6e1"
     },
     "epd_waveform.bin": {
       "size": 253544,
@@ -104,6 +105,6 @@
       "sha256": "2aaedd965ebd1092026b3235e2b204aa615ef1d33e1743f01c367cf68657d46d"
     }
   },
-  "package_sha256": "1fda4b1591539f33505026fe46eb3e45a006eb3dc2840bb33a7972e6ed687048",
-  "package_size": 11197743
+  "package_sha256": "c411cbbba0289cf6289e2ab7af031d7c1972b3852a9f7cd28b543636a00523b7",
+  "package_size": 11198843
 }
