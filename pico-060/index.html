@@ -27,7 +27,7 @@
   <div class="card">
     <h2>网页刷机</h2>
     <p>用电脑 Chrome 或 Edge 打开本页，数据线连接小纸 Pico 后点击下方按钮。</p>
-    <esp-web-install-button manifest="./manifest.json?v=0.6.1">
+    <esp-web-install-button manifest="./manifest.json?v=0.6.1-2">
       <button slot="activate" type="button">连接小纸 Pico，刷入 0.6.1</button>
     </esp-web-install-button>
     <p style="color:#656b75;font-size:14px">固件 <code>0.6.1</code> · 6 段镜像（含 rescue 维护固件 + 主程序 + 字体分区）· ESP32-S3 / 16MB。</p>
@@ -51,6 +51,7 @@
       <li>刷入后首次开机进入维护模式（rescue），随后自动引导进主程序。</li>
       <li>底部导航为五栏：上游首页 / 微信读书 / 书架 / 文件管理 / 设置，上游首页与微信读书同时保留，相关跳转与恢复索引已同步迁移。</li>
       <li>0.6.1 已完整合并上游 0.6.0-beta.2，并保留 chenread 全部本地定制；开机与界面品牌统一为 chenread。</li>
+      <li>横屏与竖屏阅读均默认全屏（隐藏状态栏与底栏），顶部下拉唤出状态栏 / 控制中心的手势保留。</li>
     </ul>
   </div>
 
