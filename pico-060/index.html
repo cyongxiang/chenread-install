@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>chenread 0.6.0-pico 网页刷机</title>
+<title>chenread 0.6.1-pico 网页刷机</title>
 <style>
   body{margin:0;font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#17191c;background:#fff}
   .wrap{max-width:720px;margin:0 auto;padding:40px 24px 72px}
@@ -21,16 +21,26 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>chenread 0.6.0-pico</h1>
-  <p class="sub">上游 20261217 基座 · 微信读书 / Anki / 划线笔记子系统 · rescue 维护分区布局</p>
+  <h1>chenread 0.6.1-pico</h1>
+  <p class="sub">完整吸收上游 0.6.0-beta.2 · 嵌入 chenread 本地定制（微信读书 / Anki / 划线想法 / 0.4.8 增强脚注圈圈 / 横屏阅读 / 书架封面整页显示） · rescue 维护分区布局</p>
 
   <div class="card">
     <h2>网页刷机</h2>
     <p>用电脑 Chrome 或 Edge 打开本页，数据线连接小纸 Pico 后点击下方按钮。</p>
-    <esp-web-install-button manifest="./manifest.json">
-      <button slot="activate" type="button">连接小纸 Pico，刷入 0.6.0</button>
+    <esp-web-install-button manifest="./manifest.json?v=0.6.1">
+      <button slot="activate" type="button">连接小纸 Pico，刷入 0.6.1</button>
     </esp-web-install-button>
-    <p style="color:#656b75;font-size:14px">固件 <code>0.6.0</code> · 6 段镜像（含 rescue 维护固件 + 主程序 + 字体分区）· ESP32-S3 / 16MB。</p>
+    <p style="color:#656b75;font-size:14px">固件 <code>0.6.1</code> · 6 段镜像（含 rescue 维护固件 + 主程序 + 字体分区）· ESP32-S3 / 16MB。</p>
+  </div>
+
+  <div class="card">
+    <h2>历史版本归档</h2>
+    <p>上一正式版 <code>0.6.0-pico</code> 已保留，可按需下载回退：</p>
+    <ul>
+      <li><a href="./Pico-update-0.6.0.bin" download="Pico-update.bin">下载 0.6.0 TF 卡升级 Bin ↓</a>（4,516,752 B）</li>
+      <li><a href="./manifest-0.6.0.json" target="_blank" rel="noopener">查看 0.6.0 完整刷机清单 ↗</a></li>
+    </ul>
+    <p style="color:#656b75;font-size:14px">回退到 0.6.0 同样需要整片擦除，会清除机身设置、WiFi 密码与微信读书登录态。</p>
   </div>
 
   <div class="card warn">
@@ -39,7 +49,7 @@
       <li class="danger">本版是全新 rescue 分区布局，与 0.4.8 及更早的四段布局不同。刷机时请勾选「擦除设备」整片写入，否则新旧分区残留会冲突。</li>
       <li>整片擦除会清除机身设置、WiFi 密码和微信读书登录态，刷完需要重新扫码登录、重新连 WiFi。</li>
       <li>刷入后首次开机进入维护模式（rescue），随后自动引导进主程序。</li>
-      <li>本版为微信读书 / Anki 移植到新基座的本地测试包，已在编译层验证，尚未经真机 + 微信账号实测；建议先在备用设备确认翻页、微信书架同步与 Anki 正常后再用于主力机。</li>
+      <li>0.6.1 已完整合并上游 0.6.0-beta.2，并保留 chenread 全部本地定制；开机与界面品牌统一为 chenread。</li>
     </ul>
   </div>
 
