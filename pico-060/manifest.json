@@ -1,6 +1,6 @@
 {
-  "name": "chenread 0.6.0-pico",
-  "version": "0.6.0",
+  "name": "chenread 0.6.1-pico",
+  "version": "0.6.1",
   "new_install_prompt_erase": true,
   "builds": [
     {
@@ -33,8 +33,8 @@
         {
           "path": "Pico-update.bin",
           "offset": 1703936,
-          "size": 4516752,
-          "sha256": "ad24ae4b331fbb0782227731c0d85494cfd3e52785548eb6d4d03f9c230d3967"
+          "size": 4593200,
+          "sha256": "dd96aba580e3cac02d36887950c9112f49b98e72f593727b4678bde464ce6dc5"
         },
         {
           "path": "initialize-font.bin",
