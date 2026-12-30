@@ -27,7 +27,7 @@
   <div class="card">
     <h2>网页刷机</h2>
     <p>用电脑 Chrome 或 Edge 打开本页，数据线连接小纸 Pico 后点击下方按钮。</p>
-    <esp-web-install-button manifest="./manifest.json?v=0.6.1-3">
+    <esp-web-install-button manifest="./manifest.json?v=0.6.1-7">
       <button slot="activate" type="button">连接小纸 Pico，刷入 0.6.1</button>
     </esp-web-install-button>
     <p style="color:#656b75;font-size:14px">固件 <code>0.6.1</code> · 6 段镜像（含 rescue 维护固件 + 主程序 + 字体分区）· ESP32-S3 / 16MB。</p>
@@ -46,6 +46,7 @@
   <div class="card warn">
     <h2>升级前必读</h2>
     <ul>
+      <li>修复微信读书联网报「网络请求失败，请检查连接」：真机日志定位为 TLS 层 <code>esp-aes: Failed to allocate memory</code>（硬件 AES DMA 申请连续内部 RAM 失败，进而 <code>esp-tls read error -0x0084</code>）。改用 mbedTLS 软件 AES，TLS 缓冲继续留在 PSRAM，彻底避开内部 DMA 分配；五栏导航、默认全屏与微信读书登录态均不变。</li>
       <li class="danger">本版是全新 rescue 分区布局，与 0.4.8 及更早的四段布局不同。刷机时请勾选「擦除设备」整片写入，否则新旧分区残留会冲突。</li>
       <li>整片擦除会清除机身设置、WiFi 密码和微信读书登录态，刷完需要重新扫码登录、重新连 WiFi。</li>
       <li>刷入后首次开机进入维护模式（rescue），随后自动引导进主程序。</li>

@@ -93,13 +93,14 @@
     <h3 id="p060-spotlight-title">小纸 Pico · 0.6.1 固件</h3>
     <p class="p060-spotlight-sub">完整合并上游 0.6.0-beta.2 全部更新，并把 chenread 本地定制逐项嵌入：底部五栏同时保留上游首页与微信读书，Anki / 划线想法、0.4.8 增强脚注与圈圈、横屏阅读、书架封面整页显示、网络稳定性对齐 0.4.8，开机与界面品牌统一为 chenread。</p>
     <div class="p060-spotlight-actions">
-      <a class="button primary" href="./pico-060/?v=0.6.1-3">进入 0.6.1 刷机页 ↗</a>
-      <a class="button secondary" href="./pico-060/Pico-update.bin?v=0.6.1-3" download="Pico-update.bin">下载 0.6.1 升级 Bin ↓</a>
+      <a class="button primary" href="./pico-060/?v=0.6.1-7">进入 0.6.1 刷机页 ↗</a>
+      <a class="button secondary" href="./pico-060/Pico-update.bin?v=0.6.1-7" download="Pico-update.bin">下载 0.6.1 升级 Bin ↓</a>
       <a class="button secondary" href="./pico-060/Pico-update-0.6.0.bin" download="Pico-update.bin">下载上一版 0.6.0 Bin ↓</a>
     </div>
     <div class="p060-notes">
       <h4>本次更新日志</h4>
       <ul>
+        <li>修复微信读书「网络请求失败，请检查连接」：硬件 AES DMA 在内部 RAM 紧张时分配失败导致 HTTPS 读错误，改用 mbedTLS 软件 AES 绕开内部 DMA 分配，TLS 缓冲仍在 PSRAM。</li>
         <li>横屏与竖屏阅读默认全屏：出厂及重置后直接进入全屏沉浸阅读，顶部下拉唤出状态栏 / 控制中心的手势保留不变；TF 卡升级保留 NVS 时也会一次性迁移旧状态栏配置，手动开启的选择仍保留。</li>
         <li>完整吸收上游 0.6.0-beta.2 源码树：全书搜索、FB2 / MOBI / AZW3、ZIP64 大漫画 EPUB、大单章进度修复、大书翻页提速、目录百分比跳转、SDF 电池图标等全部合入，本地 chenread 定制逐项嵌入上游最新固件。</li>
         <li>底部导航升级为五栏：首页（上游固件首页）· 微信读书 · 书架 · 文件管理 · 设置，上游首页与微信读书同时保留；所有栏目跳转、侧键循环切页、触摸反馈、启动恢复与休眠恢复索引已同步迁移。</li>
