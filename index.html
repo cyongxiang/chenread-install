@@ -93,13 +93,14 @@
     <h3 id="p060-spotlight-title">小纸 Pico · 0.6.1 固件</h3>
     <p class="p060-spotlight-sub">完整合并上游 0.6.0-beta.2 全部更新，并把 chenread 本地定制逐项嵌入：底部五栏同时保留上游首页与微信读书，Anki / 划线想法、0.4.8 增强脚注与圈圈、横屏阅读、书架封面整页显示、网络稳定性对齐 0.4.8，开机与界面品牌统一为 chenread。</p>
     <div class="p060-spotlight-actions">
-      <a class="button primary" href="./pico-060/?v=0.6.1-5">进入 0.6.1 刷机页 ↗</a>
-      <a class="button secondary" href="./pico-060/Pico-update.bin?v=0.6.1-5" download="Pico-update.bin">下载 0.6.1 升级 Bin ↓</a>
+      <a class="button primary" href="./pico-060/?v=0.6.1-6">进入 0.6.1 刷机页 ↗</a>
+      <a class="button secondary" href="./pico-060/Pico-update.bin?v=0.6.1-6" download="Pico-update.bin">下载 0.6.1 升级 Bin ↓</a>
       <a class="button secondary" href="./pico-060/Pico-update-0.6.0.bin" download="Pico-update.bin">下载上一版 0.6.0 Bin ↓</a>
     </div>
     <div class="p060-notes">
       <h4>本次更新日志</h4>
       <ul>
+        <li>修复拉取晨报时设备重启：晨报结构体改走 PSRAM，拉取任务栈扩至 20 KiB；同时修正重定向跟随与 ETag 缓存。</li>
         <li>新增「晨报 RSS」：应用中心首位入口，设备端直拉 RSS / Atom 排成有限晨报，ETag 缓存、离线留存；订阅源写在 TF 卡 <code>/sdcard/.chenread/rss/feeds.txt</code>。</li>
         <li>首页「应用中心」入口放大为 130px 大卡片，底部五栏与手势区保持不变。</li>
         <li>修复微信读书同步书架偶发「内存不足，请重启后重试」：新功能缓冲与常驻结构全部挪到 PSRAM，微信读书快照增加内部 RAM 兜底。</li>

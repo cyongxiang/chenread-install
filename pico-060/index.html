@@ -27,7 +27,7 @@
   <div class="card">
     <h2>网页刷机</h2>
     <p>用电脑 Chrome 或 Edge 打开本页，数据线连接小纸 Pico 后点击下方按钮。</p>
-    <esp-web-install-button manifest="./manifest.json?v=0.6.1-5">
+    <esp-web-install-button manifest="./manifest.json?v=0.6.1-6">
       <button slot="activate" type="button">连接小纸 Pico，刷入 0.6.1</button>
     </esp-web-install-button>
     <p style="color:#656b75;font-size:14px">固件 <code>0.6.1</code> · 6 段镜像（含 rescue 维护固件 + 主程序 + 字体分区）· ESP32-S3 / 16MB。</p>
@@ -46,6 +46,7 @@
   <div class="card warn">
     <h2>升级前必读</h2>
     <ul>
+      <li>修复拉取晨报时设备重启：移除 8 KiB 拉取任务栈上约 64 KiB 的晨报结构体（改走 PSRAM），HTTPS 拉取栈扩至 20 KiB，并修正 301/302 自动跟随与 ETag 缓存。</li>
       <li>新增「晨报 RSS」：应用中心首位入口，采用 MIT 许可 diarium 流式解析核心，设备端 HTTPS 直拉 RSS 2.0 / RSS 1.0 / Atom，排成头版列表与文章正文，ETag 缓存省流量、离线留存；订阅源写在 TF 卡 <code>/sdcard/.chenread/rss/feeds.txt</code>。</li>
       <li>首页「应用中心」入口放大为 130px 大卡片（30px 标题 + 功能副标题），不再挤在窄条里，底部五栏与手势区保持不变。</li>
       <li>修复微信读书同步书架偶发「内存不足，请重启后重试」：RSS 晨报常驻结构与下载缓冲、商店卡片列表全部改走 PSRAM，微信读书快照增加内部 RAM 兜底，把内部 DRAM 完整留给微信读书后台任务。</li>
